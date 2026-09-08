@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coaching-manager-v4';
+const CACHE_NAME = 'coaching-manager-v7';
 const FILES_TO_CACHE = [
   './coaching-manager.html',
   './manifest.json',
@@ -26,11 +26,12 @@ self.addEventListener('activate', (event) => {
 
 /* Network-first: always try to fetch the latest version first (so app
    updates show up immediately), and only fall back to the cached copy
-   when there's no internet connection. This avoids ever getting stuck
-   showing an old cached version after the app has been updated. */
+   when there's no internet connection. cache:'no-store' makes sure this
+   actually hits the network instead of quietly returning the browser's
+   own HTTP cache, which is what caused stale updates before. */
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-store' })
       .then((response) => {
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));

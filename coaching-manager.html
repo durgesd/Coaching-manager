@@ -768,6 +768,11 @@
 /* =========================================================
    DATABASE
    ========================================================= */
+// Bump this on every deployment — it forces the browser to always fetch a
+// fresh copy of service-worker.js instead of possibly using a stale cached
+// one, which is what caused updates to silently not show up before.
+const APP_BUILD_VERSION = '2026-09-06-2';
+
 let db = null;
 function openDB(){
   return new Promise((resolve, reject) => {
@@ -1000,19 +1005,35 @@ function getMonthsCoveredByPayment(student, allPayments, targetPaymentId){
    assumed to be paid off first. Falls back to treating the payment as an
    advance for upcoming month(s) when nothing is currently outstanding
    (e.g. a brand-new student's first advance payment). */
+/* Works out exactly which months' fees this specific payment is clearing,
+   for a clean itemized bill — e.g. "July ₹400 / August ₹400" when those
+   two months were outstanding and this payment is settling them, whether
+   fully or partially. Uses FIFO: the oldest unpaid completed month is
+   assumed to be paid off first. Falls back to treating the payment as an
+   advance for upcoming month(s) when nothing is currently outstanding
+   (e.g. a brand-new student's first advance payment).
+
+   Critically, everything here is anchored to the PAYMENT'S OWN DATE, not
+   today — so re-opening an old (e.g. July) receipt after a later (e.g.
+   August) payment has been recorded still shows exactly what was true
+   back when that July payment was made, instead of blending in
+   payments/months that hadn't happened yet at the time. */
 function getReceiptLineItems(student, allPayments, targetPayment){
   const effectiveFee = Math.max(0, Number(student.monthlyFee||0) - Number(student.discount||0));
-  if (effectiveFee <= 0 || !student.admissionDate) return { items: [], subtotal: 0, balance: 0 };
+  if (effectiveFee <= 0 || !student.admissionDate) return { items: [], subtotal: 0, balance: 0, advanceCredit: 0 };
 
   const admission = new Date(student.admissionDate + 'T00:00:00');
-  const today = new Date(); today.setHours(0,0,0,0);
-  const { cycles } = getFeeCycles(student, today);
+  const asOfDate = new Date(targetPayment.date + 'T00:00:00');
+  const { cycles } = getFeeCycles(student, asOfDate);
   const completedCycles = cycles.filter(c => c.complete);
 
-  const realPayments = allPayments.filter(p => p.studentId === student.id && p.status !== 'reversed' && p.type !== 'discount');
-  const totalPaidBefore = realPayments
-    .filter(p => p.id !== targetPayment.id)
-    .reduce((a,p) => a + Number(p.amount||0), 0);
+  const realPayments = allPayments
+    .filter(p => p.studentId === student.id && p.status !== 'reversed' && p.type !== 'discount')
+    .sort((a,b) => (a.date||'').localeCompare(b.date||'') || String(a.id).localeCompare(String(b.id)));
+
+  const targetIndex = realPayments.findIndex(p => p.id === targetPayment.id);
+  const paymentsBefore = targetIndex >= 0 ? realPayments.slice(0, targetIndex) : realPayments.filter(p => p.id !== targetPayment.id);
+  const totalPaidBefore = paymentsBefore.reduce((a,p) => a + Number(p.amount||0), 0);
 
   const fullyPaidCountBefore = Math.floor(totalPaidBefore / effectiveFee);
   const outstandingBefore = completedCycles.slice(fullyPaidCountBefore);
@@ -1021,7 +1042,8 @@ function getReceiptLineItems(student, allPayments, targetPayment){
   if (outstandingBefore.length > 0){
     months = outstandingBefore.map(c => c.start);
   } else {
-    // nothing outstanding yet (e.g. brand-new admission) — treat as an advance payment
+    // nothing outstanding as of this payment's date (e.g. a fresh advance payment) —
+    // treat it as covering the next upcoming month(s) after that date instead
     const monthsCovered = Math.max(1, Math.round(Number(targetPayment.amount||0) / effectiveFee));
     months = [];
     for (let i = 0; i < monthsCovered; i++) months.push(addMonthsClamped(admission, completedCycles.length + i));
@@ -2785,7 +2807,12 @@ function updateDriveStatusUI(){
     // first install) — otherwise every fresh visit would show it.
     const hadControllerAtLoad = !!navigator.serviceWorker.controller;
 
-    navigator.serviceWorker.register('service-worker.js').then((registration) => {
+    // The ?v= query string changes with every release (see APP_BUILD_VERSION
+    // near the top of this file) — this forces the browser to treat the
+    // service worker script as a brand-new resource each time, so it can
+    // never keep serving a stale cached copy of it and silently skip the
+    // update check. Bump APP_BUILD_VERSION whenever this file changes.
+    navigator.serviceWorker.register('service-worker.js?v=' + APP_BUILD_VERSION).then((registration) => {
       // Force an immediate check for a new version every time the app is
       // opened, instead of waiting for the browser's own (slower) default
       // update-check schedule.
