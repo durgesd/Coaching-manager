@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coaching-manager-v7';
+const CACHE_NAME = 'coaching-manager-v8';
 const FILES_TO_CACHE = [
   './coaching-manager.html',
   './manifest.json',

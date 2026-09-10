@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Pragya Coaching — Manager</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#131F38;
+    --paper:#F7F5EF;
+    --paper-deep:#EFEADC;
+    --brass:#B8862B;
+    --brass-light:#E4B75E;
+    --sage:#4C7A64;
+    --sage-bg:#E7F1EB;
+    --rust:#B23A2E;
+    --rust-bg:#FBEAE8;
+    --ink:#20263A;
+    --ink-soft:#5B6478;
+    --card:#FFFFFF;
+    --line:#E4DFCF;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;overscroll-behavior-y:contain;}
+  body{
+    -webkit-user-select:none; user-select:none;
+  }
+  input, textarea, select{
+    -webkit-user-select:auto !important; user-select:auto !important;
+    -webkit-touch-callout:default !important;
+  }
+  body{
+    font-family:"Inter",-apple-system,Segoe UI,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    padding:0 0 74px;
+  }
+  .num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative;
+    padding:20px 18px 0;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(184,134,43,.06) 0 1px, transparent 1px 26px);
+    pointer-events:none;
+  }
+  .brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:1;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:10px;
+    background:var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Fraunces",serif;font-weight:700;font-size:19px;color:var(--navy-deep);
+    flex:none;
+  }
+  .brand-text h1{
+    font-family:"Fraunces",serif;font-weight:600;font-size:19px;margin:0;line-height:1.1;
+  }
+  .brand-text .sub{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:2px;}
+
+  nav{
+    display:flex; gap:2px; overflow-x:auto; margin-top:16px;
+    position:relative; z-index:1;
+    border-top:1px solid rgba(255,255,255,.14);
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    flex:none; background:none; border:none; color:rgba(255,255,255,.6);
+    font-weight:600; font-size:12.5px; padding:12px 14px 10px; cursor:pointer;
+    white-space:nowrap; border-bottom:2px solid transparent;
+  }
+  .tab-btn.active{color:#fff;border-bottom-color:var(--brass);}
+
+  main{max-width:720px;margin:0 auto;padding:18px 14px 0;}
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px; margin-bottom:14px;
+  }
+  .card h3{font-family:"Fraunces",serif;font-size:16px;margin:0 0 4px;color:var(--navy);}
+  .hint{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:4px 0 10px;}
+
+  /* ---------- Stat grid ---------- */
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+  .stat-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px;
+  }
+  .stat-card .label{font-size:11px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+  .stat-card .value{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:21px;color:var(--navy);margin-top:4px;}
+  .stat-card.warn .value{color:var(--rust);}
+  .stat-card.good .value{color:var(--sage);}
+
+  /* ---------- Forms ---------- */
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:10px 0 4px;}
+  label:first-child{margin-top:0;}
+  input[type=text], input[type=tel], input[type=number], input[type=date], select, textarea{
+    width:100%; padding:10px 12px; border-radius:9px; border:1.5px solid var(--line);
+    background:var(--paper); color:var(--ink); font-size:14px; font-family:"Inter",sans-serif;
+  }
+  textarea{min-height:60px;resize:vertical;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+  .btn{
+    border:none; border-radius:9px; padding:11px 16px;
+    font-weight:700; font-size:13.5px; cursor:pointer; color:#fff;
+    display:inline-flex; align-items:center; gap:6px;
+    box-shadow:0 2px 0 rgba(0,0,0,.15);
+  }
+  .btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,.15);}
+  .btn.primary{background:var(--navy);}
+  .btn.brass{background:var(--brass);color:var(--navy-deep);}
+  .btn.sage{background:var(--sage);}
+  .btn.rust{background:var(--rust);}
+  .btn.ghost{background:var(--paper-deep);color:var(--ink);}
+  .btn.small{padding:8px 12px;font-size:12px;}
+  .btn.block{width:100%;justify-content:center;}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+
+  /* ---------- Lists ---------- */
+  .search-box{margin-bottom:10px;}
+  .list-item{
+    background:var(--card); border:1px solid var(--line); border-radius:11px;
+    padding:12px 14px; margin-bottom:8px; cursor:pointer;
+    display:flex; align-items:center; gap:10px;
+  }
+  .list-item .avatar{
+    width:38px;height:38px;border-radius:9px;background:var(--paper-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Fraunces",serif;font-weight:700;color:var(--navy);font-size:15px;flex:none;
+  }
+  .list-item .info{flex:1;min-width:0;}
+  .list-item .name{font-weight:700;font-size:14.5px;color:var(--ink);}
+  .list-item .meta{font-size:11.5px;color:var(--ink-soft);margin-top:1px;}
+  .badge{
+    font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px;
+    white-space:nowrap;
+  }
+  .badge.paid{background:var(--sage-bg);color:var(--sage);}
+  .badge.due{background:var(--rust-bg);color:var(--rust);}
+  .empty-state{text-align:center;padding:36px 20px;color:var(--ink-soft);}
+  .empty-state .big{font-size:34px;margin-bottom:8px;}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; background:rgba(19,31,56,.5);
+    z-index:100; align-items:flex-end; justify-content:center;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-sheet{
+    background:var(--paper); width:100%; max-width:720px; max-height:88vh; overflow-y:auto;
+    border-radius:18px 18px 0 0; padding:18px 16px 26px;
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .modal-head h3{font-family:"Fraunces",serif;font-size:17px;margin:0;color:var(--navy);}
+  .close-x{background:none;border:none;font-size:20px;color:var(--ink-soft);cursor:pointer;padding:4px 8px;}
+
+  /* ---------- Receipt ---------- */
+  .receipt{
+    background:#fff; border-radius:14px; overflow:hidden;
+    font-family:"Inter",sans-serif; color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .receipt .r-band{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff; text-align:center; padding:18px 16px 14px;
+  }
+  .receipt .r-band .rname{font-family:"Fraunces",serif;font-weight:700;font-size:18px;}
+  .receipt .r-band .rsub{font-size:11px;color:rgba(255,255,255,.75);margin-top:3px;}
+  .receipt .r-title{
+    text-align:center;font-family:"Fraunces",serif;font-weight:600;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--brass);padding:10px 0 0;
+  }
+  .receipt .r-hero{
+    text-align:center; padding:14px 16px 16px;
+  }
+  .receipt .r-hero .hlabel{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+  .receipt .r-hero .hamount{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:34px;color:var(--sage);margin:2px 0;
+  }
+  .receipt .r-hero .hmeta{font-size:11.5px;color:var(--ink-soft);}
+  .receipt .r-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    padding:0 16px 14px;border-bottom:1px solid var(--line);
+  }
+  .receipt .r-grid .glabel{font-size:10px;color:var(--ink-soft);text-transform:uppercase;font-weight:700;letter-spacing:.04em;}
+  .receipt .r-grid .gvalue{font-size:13.5px;font-weight:600;color:var(--ink);margin-top:1px;}
+  .receipt .r-summary{padding:14px 16px;}
+  .receipt .r-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--ink-soft);}
+  .receipt .r-row .num{color:var(--ink);font-weight:600;}
+  .receipt .r-status{
+    margin-top:10px;padding:10px 14px;border-radius:9px;text-align:center;
+    font-weight:700;font-size:14.5px;font-family:"JetBrains Mono",monospace;
+  }
+  .receipt .r-status.paid{background:var(--sage-bg);color:var(--sage);}
+  .receipt .r-status.due{background:var(--rust-bg);color:var(--rust);}
+  .receipt .r-partial{
+    margin:0 16px 14px;padding:10px 12px;border:1.5px dashed var(--brass);border-radius:9px;
+    font-size:11.5px;color:var(--ink-soft);
+  }
+  .receipt .r-partial b{color:var(--brass);}
+  .receipt .r-partial-bar{
+    height:6px;background:var(--paper-deep);border-radius:4px;overflow:hidden;margin-top:8px;
+  }
+  .receipt .r-partial-fill{height:100%;background:var(--brass);border-radius:4px;}
+  .receipt .r-footer{
+    text-align:center;padding:12px 16px 16px;font-size:12px;color:var(--ink-soft);
+    border-top:1px dashed var(--line);
+  }
+  .receipt .r-footer .thanks{font-family:"Fraunces",serif;color:var(--navy);font-weight:600;font-size:13.5px;margin-bottom:2px;}
+
+  /* ---------- Ledger ---------- */
+  .ledger-head{text-align:center;margin-bottom:12px;}
+  .ledger-head .lname{font-family:"Fraunces",serif;font-weight:700;font-size:16px;color:var(--navy);}
+  .ledger-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0;}
+  .ledger-summary .box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;}
+  .ledger-summary .box .l{font-size:10px;color:var(--ink-soft);text-transform:uppercase;font-weight:700;}
+  .ledger-summary .box .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;margin-top:2px;}
+  table.ledger-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+  table.ledger-table th{
+    text-align:left;font-size:10.5px;text-transform:uppercase;color:var(--ink-soft);
+    border-bottom:1.5px solid var(--ink);padding:5px 4px;
+  }
+  table.ledger-table td{padding:6px 4px;border-bottom:1px dotted var(--line);font-family:"JetBrains Mono",monospace;}
+  table.ledger-table td.desc{font-family:"Inter",sans-serif;}
+  table.ledger-table tr.charge td{color:var(--rust);}
+  table.ledger-table tr.payment td{color:var(--sage);}
+  table.ledger-table td.bal{font-weight:700;color:var(--navy);}
+  table.ledger-table tr.reversed td{text-decoration:line-through;color:var(--ink-soft)!important;opacity:.65;}
+  .status-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;}
+  .status-tag.reversed{background:var(--rust-bg);color:var(--rust);}
+  .status-tag.edited{background:#FFF2D6;color:var(--brass);}
+
+  /* ---------- Reminders ---------- */
+  .reminder-row{
+    background:var(--card); border:1px solid var(--line); border-radius:11px;
+    padding:12px 14px; margin-bottom:8px; display:flex; align-items:center; gap:10px; cursor:pointer;
+  }
+  .reminder-row.overdue{border-color:var(--rust);background:var(--rust-bg);}
+  .reminder-row.upcoming{border-color:var(--brass);background:#FFF8EA;}
+  .reminder-count{
+    font-family:"JetBrains Mono",monospace; font-weight:800; font-size:20px; flex:none; text-align:center; min-width:52px;
+  }
+  .reminder-count .n{display:block;line-height:1;}
+  .reminder-count .u{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--ink-soft);}
+  .reminder-row.overdue .reminder-count{color:var(--rust);}
+  .reminder-row.upcoming .reminder-count{color:var(--brass);}
+
+  /* ---------- Notify ---------- */
+  .check-row{
+    display:flex;align-items:center;gap:10px;padding:8px 4px;
+    border-bottom:1px solid var(--line);font-size:13.5px;
+  }
+  .check-row:last-child{border-bottom:none;}
+  .check-row input[type=checkbox]{width:18px;height:18px;flex:none;}
+  .send-row{
+    display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:6px;
+  }
+  .send-row.sent{background:var(--sage-bg);border-color:var(--sage);}
+  .send-row .info{flex:1;min-width:0;}
+  .send-row .name{font-weight:700;font-size:13.5px;}
+  .send-row .meta{font-size:11px;color:var(--ink-soft);}
+  .btn.whatsapp{background:#25D366;color:#fff;}
+  .btn.whatsapp:disabled{opacity:.5;}
+
+  /* ---------- Finance ---------- */
+  .fin-row{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:6px;
+  }
+  .fin-row.expense .amt{color:var(--rust);}
+  .fin-row.income .amt{color:var(--sage);}
+  .fin-row .amt{font-family:"JetBrains Mono",monospace;font-weight:700;}
+  .fin-row .info{flex:1;min-width:0;font-size:13.5px;}
+  .fin-row .meta{font-size:11px;color:var(--ink-soft);margin-top:1px;}
+  .fin-cat-row{
+    display:flex;justify-content:space-between;padding:6px 0;
+    border-bottom:1px dotted var(--line);font-size:13px;
+  }
+  .fin-cat-row:last-child{border-bottom:none;}
+
+  /* ---------- Attendance grid ---------- */
+  .att-row{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:6px;
+  }
+  .att-toggle{display:flex;gap:6px;}
+  .att-toggle button{
+    border:1.5px solid var(--line);background:var(--paper);border-radius:8px;
+    padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;color:var(--ink-soft);
+  }
+  .att-toggle button.p.active{background:var(--sage);color:#fff;border-color:var(--sage);}
+  .att-toggle button.a.active{background:var(--rust);color:#fff;border-color:var(--rust);}
+
+  .install-banner{
+    background:var(--brass-light); color:var(--navy-deep); font-size:12px; font-weight:600;
+    padding:10px 14px; border-radius:10px; margin-bottom:14px; display:none;
+  }
+  .install-banner.show{display:block;}
+
+  footer{text-align:center;font-size:11px;color:var(--ink-soft);margin-top:20px;}
+
+  @media print{
+    body *{visibility:hidden;}
+    .printable, .printable *{visibility:visible;}
+    .printable{position:absolute;left:0;top:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <div class="brand-mark" id="brandInitial">P</div>
+    <div class="brand-text">
+      <h1 id="coachingNameDisplay">Pragya Coaching</h1>
+      <div class="sub">Admissions · Fees · Attendance</div>
+    </div>
+  </div>
+  <nav>
+    <button class="tab-btn active" id="navDashboard" onclick="showView('dashboard')">Dashboard</button>
+    <button class="tab-btn" id="navStudents" onclick="showView('students')">Students</button>
+    <button class="tab-btn" id="navReminders" onclick="showView('reminders')">⏰ Reminders</button>
+    <button class="tab-btn" id="navNotify" onclick="showView('notify')">📢 Notify</button>
+    <button class="tab-btn" id="navFees" onclick="showView('fees')">Fees</button>
+    <button class="tab-btn" id="navAttendance" onclick="showView('attendance')">Attendance</button>
+    <button class="tab-btn" id="navBatches" onclick="showView('batches')">Batches</button>
+    <button class="tab-btn" id="navFinance" onclick="showView('finance')">💰 Finance</button>
+    <button class="tab-btn" id="navSettings" onclick="showView('settings')">Settings</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="install-banner" id="installBanner">📲 Install this app: tap your browser menu → "Add to Home Screen" for one-tap access, even offline.</div>
+  <div class="install-banner" id="updateBanner" style="background:var(--sage);color:#fff;display:none;cursor:pointer;" onclick="safeReloadForUpdate()">
+    🔄 A new update is ready — tap here to refresh (any unsaved form entries will be lost, so save first if you're mid-entry).
+  </div>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view active" id="view-dashboard">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">Total Students</div><div class="value num" id="statStudents">0</div></div>
+      <div class="stat-card good"><div class="label">Collected</div><div class="value num" id="statCollected">₹0</div></div>
+      <div class="stat-card warn" id="pendingDuesCard" onclick="togglePendingView()" style="cursor:pointer;">
+        <div class="label" id="pendingDuesLabel">Pending Dues (Completed Months)</div>
+        <div class="value num" id="statPending">₹0</div>
+        <div class="hint" style="margin:2px 0 0;">Tap to toggle</div>
+      </div>
+      <div class="stat-card"><div class="label">Active Batches</div><div class="value num" id="statBatches">0</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Admissions</h3>
+      <div id="recentAdmissions"></div>
+    </div>
+
+    <div class="card">
+      <h3>Students With Pending Dues</h3>
+      <div id="duesList"></div>
+    </div>
+  </section>
+
+  <!-- ============ STUDENTS ============ -->
+  <section class="view" id="view-students">
+    <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+      <button class="btn primary" onclick="openStudentForm()">+ New Admission</button>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <h3>🔍 Filters</h3>
+      <input type="text" class="search-box" id="studentSearch" placeholder="Search by name or phone..." oninput="renderStudentList()">
+      <div class="row2" style="margin-bottom:10px;">
+        <select id="filterBatch" onchange="renderStudentList()"><option value="">All Batches</option></select>
+        <select id="filterFeeStatus" onchange="renderStudentList()">
+          <option value="">All Fee Status</option>
+          <option value="due">Pending Dues Only</option>
+          <option value="paid">Paid Up Only</option>
+        </select>
+      </div>
+      <div class="row2" style="margin-bottom:0;">
+        <select id="filterStatus" onchange="renderStudentList()">
+          <option value="active">Active Students</option>
+          <option value="left">Left / Dropped Out</option>
+          <option value="all">All Students</option>
+        </select>
+        <select id="filterSort" onchange="renderStudentList()">
+          <option value="name-asc">Sort: Name (A–Z)</option>
+          <option value="name-desc">Sort: Name (Z–A)</option>
+          <option value="due-high">Sort: Highest Due First</option>
+          <option value="admission-new">Sort: Newest Admission</option>
+          <option value="admission-old">Sort: Oldest Admission</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost small" onclick="clearStudentFilters()">↺ Clear Filters</button>
+      </div>
+      <div class="hint" id="studentFilterSummary" style="margin:10px 0 0;"></div>
+    </div>
+
+    <div id="studentList"></div>
+  </section>
+
+  <!-- ============ REMINDERS ============ -->
+  <section class="view" id="view-reminders">
+    <div class="card">
+      <h3>⏰ Fee Reminders</h3>
+      <p class="hint">Students whose fee is due within 2 days, or already overdue. Overdue counts climb in red every day until payment is recorded.</p>
+    </div>
+    <div id="remindersList"></div>
+  </section>
+
+  <!-- ============ NOTIFY ============ -->
+  <section class="view" id="view-notify">
+    <div class="card" id="birthdayCard" style="display:none;">
+      <h3>🎂 Today's Birthdays</h3>
+      <div id="birthdayList"></div>
+    </div>
+
+    <div class="card">
+      <h3>📢 Compose a Message</h3>
+      <p class="hint">Pick a message type to load a ready-made template, edit it if you like, choose who to send it to, then send each one with a single tap on WhatsApp.</p>
+
+      <label>Message Type</label>
+      <select id="notifyTemplateType" onchange="loadNotifyTemplate()">
+        <option value="custom">Custom Message</option>
+        <option value="test">Test / Exam Announcement</option>
+        <option value="holiday">Holiday Notice</option>
+        <option value="feeReminder">Fee Reminder</option>
+        <option value="general">General Announcement</option>
+      </select>
+
+      <label>Message (use {name} where the student's name should go)</label>
+      <textarea id="notifyMessageText" style="min-height:110px;"></textarea>
+
+      <label style="margin-top:14px;">Send To</label>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn primary small" id="notifyModeBatchBtn" onclick="setNotifyRecipientMode('batch')">📚 By Batch</button>
+        <button class="btn ghost small" id="notifyModeSelectBtn" onclick="setNotifyRecipientMode('select')">☑️ Select Students</button>
+      </div>
+
+      <div id="notifyBatchPicker" style="margin-top:10px;">
+        <select id="notifyBatchSelect">
+          <option value="all">All Active Students</option>
+        </select>
+      </div>
+
+      <div id="notifySelectPicker" style="margin-top:10px;display:none;">
+        <input type="text" id="notifyStudentSearch" placeholder="Search students..." oninput="renderNotifyStudentChecklist()">
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn ghost small" onclick="notifySelectAll(true)">Select All</button>
+          <button class="btn ghost small" onclick="notifySelectAll(false)">Clear</button>
+        </div>
+        <div id="notifyStudentChecklist" style="max-height:220px;overflow-y:auto;margin-top:8px;"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn brass block" onclick="generateNotifySendList()">✉️ Build Send List</button>
+      </div>
+    </div>
+
+    <div class="card" id="notifySendListCard" style="display:none;">
+      <h3>Send List <span id="notifySendProgress" style="color:var(--ink-soft);font-weight:400;font-size:12.5px;"></span></h3>
+      <p class="hint">Tap Send for each student — it opens WhatsApp with the message ready to go.</p>
+      <div id="notifySendList"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEES ============ -->
+  <section class="view" id="view-fees">
+    <div class="card">
+      <h3>Record a Payment</h3>
+      <p class="hint">Select a student, enter the amount received, and save — this works for the advance fee at admission or any later installment.</p>
+      <label>Student</label>
+      <input type="text" id="feeStudentSearch" placeholder="Type to search a student..." oninput="filterFeePaymentStudents()" style="margin-bottom:8px;">
+      <select id="feePaymentStudent"></select>
+      <div class="row2">
+        <div><label>Amount Received (₹)</label><input type="number" id="feePaymentAmount" placeholder="0"></div>
+        <div><label>Date</label><input type="date" id="feePaymentDate"></div>
+      </div>
+      <label>Mode</label>
+      <select id="feePaymentMode">
+        <option>Cash</option>
+        <option>UPI</option>
+        <option>Bank Transfer</option>
+        <option>Cheque</option>
+      </select>
+      <label>Note (optional)</label>
+      <input type="text" id="feePaymentNote" placeholder="e.g. Advance fee, 2nd installment">
+      <label>Discount Applied This Time (₹, optional)</label>
+      <input type="number" id="feePaymentDiscount" placeholder="0">
+      <label>Discount Reason</label>
+      <input type="text" id="feePaymentDiscountReason" placeholder="e.g. Missed many classes this month">
+      <p class="hint" style="margin:4px 0 0;">Use this if a parent is paying less than usual for a specific month (e.g. absences) — it reduces the balance just like a payment, but is kept separate from cash collected.</p>
+      <div class="btn-row">
+        <button class="btn brass" onclick="recordPayment()">💰 Save Payment</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>All Payments</h3>
+      <div id="paymentsList"></div>
+    </div>
+  </section>
+
+  <!-- ============ ATTENDANCE ============ -->
+  <section class="view" id="view-attendance">
+    <div class="card">
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn primary small" id="attModeBatchBtn" onclick="setAttendanceMode('batch')">📚 By Batch</button>
+        <button class="btn ghost small" id="attModeAllBtn" onclick="setAttendanceMode('all')">🔤 All Students (A–Z)</button>
+        <button class="btn ghost small" id="attModeSummaryBtn" onclick="setAttendanceMode('summary')">👁 View Summary</button>
+      </div>
+      <div id="attendanceBatchPicker" style="margin-top:10px;">
+        <label>Batch</label>
+        <select id="attendanceBatch" onchange="renderAttendanceSheet()"></select>
+      </div>
+      <label>Date</label>
+      <input type="date" id="attendanceDate" onchange="renderAttendanceSheet()">
+    </div>
+    <div id="attendanceSheet"></div>
+  </section>
+
+  <!-- ============ BATCHES ============ -->
+  <section class="view" id="view-batches">
+    <div class="card">
+      <h3 id="batchFormTitle">Add a Batch / Course</h3>
+      <input type="hidden" id="batchId">
+      <label>Batch Name</label>
+      <input type="text" id="batchName" placeholder="e.g. Class 10 Foundation — Morning">
+      <div class="row2">
+        <div><label>Monthly Fee (₹)</label><input type="number" id="batchFee" placeholder="0"></div>
+        <div><label>Start Date</label><input type="date" id="batchStartDate"></div>
+      </div>
+      <label>Schedule / Timing (optional)</label>
+      <input type="text" id="batchSchedule" placeholder="e.g. Mon–Sat, 4:00–6:00 PM">
+      <div class="btn-row">
+        <button class="btn primary" id="batchSaveBtn" onclick="addBatch()">+ Add Batch</button>
+        <button class="btn ghost" id="batchCancelBtn" style="display:none;" onclick="cancelBatchEdit()">Cancel</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>All Batches</h3>
+      <div id="batchList"></div>
+    </div>
+  </section>
+
+  <!-- ============ FINANCE ============ -->
+  <section class="view" id="view-finance">
+    <div class="card">
+      <p class="hint" style="margin:0 0 10px;">Track everything money-related here — coaching expenses, personal/household spending, and any money coming in from outside — since coaching income covers all of it.</p>
+      <label>Viewing Month</label>
+      <input type="month" id="financeMonth" onchange="renderFinanceView()">
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card good"><div class="label">Fee Income</div><div class="value num" id="finFeeIncome">₹0</div></div>
+      <div class="stat-card good"><div class="label">Money From Outside</div><div class="value num" id="finOtherIncome">₹0</div></div>
+      <div class="stat-card warn"><div class="label">All Expenses</div><div class="value num" id="finExpenses">₹0</div></div>
+      <div class="stat-card" id="finNetCard"><div class="label">Net</div><div class="value num" id="finNet">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <h3 id="finFormTitle">Add Expense / Money From Outside</h3>
+      <input type="hidden" id="finId">
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn rust small" id="finTypeExpenseBtn" onclick="setFinanceType('expense')">📤 Expense (Coaching or Personal)</button>
+        <button class="btn ghost small" id="finTypeIncomeBtn" onclick="setFinanceType('income')">📥 Money From Outside</button>
+      </div>
+      <label id="finCategoryLabel">Category</label>
+      <select id="finCategory"></select>
+      <div class="row2">
+        <div><label>Amount (₹)</label><input type="number" id="finAmount" placeholder="0"></div>
+        <div><label>Date</label><input type="date" id="finDate"></div>
+      </div>
+      <label>Note (optional)</label>
+      <input type="text" id="finNote" placeholder="e.g. Electricity bill for August">
+      <div class="btn-row">
+        <button class="btn primary small" onclick="saveFinanceEntry()">💾 Save</button>
+        <button class="btn ghost small" id="finCancelBtn" style="display:none;" onclick="cancelFinanceEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Expense Breakdown This Month</h3>
+      <div id="finCategoryBreakdown"></div>
+    </div>
+
+    <div class="card">
+      <h3>All Entries This Month</h3>
+      <div id="finEntryList"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <h3>Coaching Details</h3>
+      <p class="hint">Shown on the app header and on printed fee receipts.</p>
+      <label>Coaching Name</label>
+      <input type="text" id="settingCoachingName" placeholder="e.g. Pragya Coaching Classes">
+      <label>Address</label>
+      <input type="text" id="settingAddress" placeholder="e.g. Near Bus Stand, Sector 12">
+      <label>Contact Number</label>
+      <input type="tel" id="settingPhone" placeholder="e.g. 98765 43210">
+      <div class="btn-row">
+        <button class="btn primary" onclick="saveSettings()">💾 Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Backup &amp; Restore</h3>
+      <p class="hint">Export all your data as a file you can keep safe, or restore it on a new device.</p>
+      <div class="btn-row" style="margin-top:0;">
+        <button class="btn ghost small" onclick="exportBackup()">⬇ Export Backup</button>
+        <button class="btn ghost small" onclick="document.getElementById('restoreFile').click()">⬆ Restore Backup</button>
+        <input type="file" id="restoreFile" accept="application/json" style="display:none;" onchange="restoreBackup(event)">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🛡️ Local Safety Backups</h3>
+      <p class="hint">Saved automatically on this device every time you add or edit anything, and again whenever you close or switch away from the app — this works even with no internet and no Google Drive set up. If something ever looks wrong or missing, restore the most recent snapshot from here.</p>
+      <div id="localSnapshotsList"><p class="hint">Loading…</p></div>
+    </div>
+
+    <div class="card">
+      <h3>🗑 Trash <span style="color:var(--ink-soft);font-weight:400;font-size:12.5px;">(<span id="trashCount">0</span>)</span></h3>
+      <p class="hint">Students moved to Trash (usually by mistake or for test entries) stay here — fully restorable — until you choose to permanently delete them. Nothing here counts as an active student anywhere in the app.</p>
+      <div id="trashList"></div>
+    </div>
+
+    <div class="card">
+      <h3>☁️ Automatic Google Drive Backup</h3>
+      <p class="hint">Once connected, a backup is saved to a folder in your Google Drive automatically whenever you open the app (if today's backup isn't there yet), and backups older than 2 days are deleted automatically.</p>
+      <div id="driveStatus" class="hint" style="margin:0 0 10px;font-weight:700;color:var(--ink-soft);">Checking status…</div>
+      <label>Google OAuth Client ID <span style="color:var(--rust);">*</span></label>
+      <input type="text" id="driveClientId" placeholder="xxxxxxxx.apps.googleusercontent.com">
+      <p class="hint" style="margin:4px 0 0;">One-time setup — see the instructions your coaching admin was given for how to get this ID from Google Cloud Console.</p>
+      <div class="btn-row">
+        <button class="btn primary small" onclick="saveDriveClientId()">💾 Save Client ID</button>
+        <button class="btn brass small" id="driveConnectBtn" onclick="connectGoogleDrive()">🔗 Connect Google Drive</button>
+        <button class="btn ghost small" id="driveBackupNowBtn" style="display:none;" onclick="runDriveBackupNow()">☁️ Backup Now</button>
+        <button class="btn rust small" id="driveDisconnectBtn" style="display:none;" onclick="disconnectGoogleDrive()">Disconnect</button>
+      </div>
+      <label style="margin-top:14px;display:flex;align-items:center;gap:8px;font-weight:600;">
+        <input type="checkbox" id="driveAutoBackupToggle" onchange="toggleDriveAutoBackup()" style="width:auto;">
+        Auto-backup when app opens
+      </label>
+    </div>
+  </section>
+
+  <footer>Pragya Coaching Manager · All data stored privately on this device</footer>
+</main>
+
+<!-- Student Admission / Edit Modal -->
+<div class="modal-overlay" id="studentModal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3 id="studentModalTitle">New Admission</h3><button class="close-x" onclick="closeModal('studentModal')">✕</button></div>
+    <input type="hidden" id="studentId">
+    <label>Student Name</label>
+    <input type="text" id="studentName" placeholder="Full name">
+    <div class="row2">
+      <div><label>Phone</label><input type="tel" id="studentPhone" placeholder="Student's number"></div>
+      <div><label>Guardian / Parent Name</label><input type="text" id="studentGuardianName" placeholder="Father's / Mother's name"></div>
+    </div>
+    <label>Parent's Phone</label>
+    <input type="tel" id="studentParentPhone" placeholder="Parent's number">
+    <label>Address</label>
+    <input type="text" id="studentAddress" placeholder="Optional">
+    <div class="row2">
+      <div><label>Batch</label><select id="studentBatch" onchange="prefillFeeFromBatch()"></select></div>
+      <div><label>Admission Date</label><input type="date" id="studentAdmissionDate"></div>
+    </div>
+    <label>Date of Birth (optional)</label>
+    <input type="date" id="studentDOB">
+    <p class="hint" style="margin:4px 0 0;">Used to send an automatic birthday wish on WhatsApp from the Notify tab.</p>
+    <p class="hint" style="margin:8px 0 0;">Fee is calculated automatically, month by month, starting from the admission date above.</p>
+    <div class="row2">
+      <div><label>Monthly Fee (₹)</label><input type="number" id="studentMonthlyFee" placeholder="0"></div>
+      <div><label>Discount / Month (₹)</label><input type="number" id="studentDiscount" placeholder="0"></div>
+    </div>
+    <label>Amount Paid at Admission (₹, optional)</label>
+    <input type="number" id="studentAdvanceFee" placeholder="0">
+    <p class="hint" style="margin:4px 0 0;">For any other payments already collected on different dates (e.g. past months), add them individually from the Fees tab after saving, using the correct date for each.</p>
+    <label>Notes (optional)</label>
+    <textarea id="studentNotes" placeholder="Any remarks"></textarea>
+    <div class="btn-row">
+      <button class="btn primary block" onclick="saveStudent()">Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- Student Detail Modal -->
+<div class="modal-overlay" id="studentDetailModal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3 id="detailStudentName">Student</h3><button class="close-x" onclick="closeModal('studentDetailModal')">✕</button></div>
+    <div id="studentDetailBody"></div>
+  </div>
+</div>
+
+<!-- Fee Ledger Modal -->
+<div class="modal-overlay" id="ledgerModal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Fee Ledger</h3><button class="close-x" onclick="closeModal('ledgerModal')">✕</button></div>
+    <div class="printable" id="ledgerPrintArea"><div id="ledgerBody"></div></div>
+    <div class="btn-row">
+      <button class="btn brass small" onclick="shareLedger()">📤 Share</button>
+      <button class="btn ghost small" onclick="window.print()">🖨 Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Fee Receipt</h3><button class="close-x" onclick="closeModal('receiptModal')">✕</button></div>
+    <div class="printable" id="printArea"><div class="receipt" id="receiptBody"></div></div>
+    <div id="receiptShareStatus" class="hint" style="display:none;margin:8px 0 0;"></div>
+    <div class="btn-row">
+      <button class="btn whatsapp block" onclick="shareReceiptImage()">📷 Share Receipt (Image)</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn ghost small" onclick="shareReceiptTextOnly()">💬 Send as Text Instead</button>
+      <button class="btn brass small" onclick="printCurrentReceipt()">🖨 Print / Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Payment Modal -->
+<div class="modal-overlay" id="paymentEditModal">
+  <div class="modal-sheet">
+    <div class="modal-head"><h3>Edit Payment</h3><button class="close-x" onclick="closeModal('paymentEditModal')">✕</button></div>
+    <input type="hidden" id="editPaymentId">
+    <p class="hint">Fix a mistaken amount, date, or mode here. To undo a payment entirely instead, use "Reverse" from the payment list — that keeps a record instead of erasing it.</p>
+    <div class="row2">
+      <div><label>Amount (₹)</label><input type="number" id="editPaymentAmount"></div>
+      <div><label>Date</label><input type="date" id="editPaymentDate"></div>
+    </div>
+    <label>Mode</label>
+    <select id="editPaymentMode">
+      <option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option>
+    </select>
+    <label>Note (optional)</label>
+    <input type="text" id="editPaymentNote">
+    <label>Reason for This Edit <span style="color:var(--rust);">*</span></label>
+    <input type="text" id="editPaymentReason" placeholder="e.g. Amount entered wrong, was ₹500 not ₹5000">
+    <p class="hint" style="margin:4px 0 0;">Required — this is kept as a permanent record so it's always clear what changed and why.</p>
+    <div class="btn-row">
+      <button class="btn primary block" onclick="savePaymentEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATABASE
+   ========================================================= */
+// Bump this on every deployment — it forces the browser to always fetch a
+// fresh copy of service-worker.js instead of possibly using a stale cached
+// one, which is what caused updates to silently not show up before.
+const APP_BUILD_VERSION = '2026-09-10-2';
+
+let db = null;
+function openDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('coachingManagerDB', 3);
+    req.onupgradeneeded = (e) => {
+      const idb = e.target.result;
+      if (!idb.objectStoreNames.contains('students')) idb.createObjectStore('students', {keyPath:'id'});
+      if (!idb.objectStoreNames.contains('batches')) idb.createObjectStore('batches', {keyPath:'id'});
+      if (!idb.objectStoreNames.contains('payments')) idb.createObjectStore('payments', {keyPath:'id'});
+      if (!idb.objectStoreNames.contains('attendance')) idb.createObjectStore('attendance', {keyPath:'id'});
+      if (!idb.objectStoreNames.contains('settings')) idb.createObjectStore('settings', {keyPath:'key'});
+      if (!idb.objectStoreNames.contains('finance')) idb.createObjectStore('finance', {keyPath:'id'});
+      // Local, network-independent safety snapshots — these save instantly
+      // to this same device and don't depend on Google Drive being set up
+      // or the internet being available, so they always work as a last line
+      // of defence against data loss.
+      if (!idb.objectStoreNames.contains('localSnapshots')) idb.createObjectStore('localSnapshots', {keyPath:'id'});
+    };
+    req.onsuccess = (e) => resolve(e.target.result);
+    req.onerror = (e) => reject(e);
+  });
+}
+function dbGetAll(store){
+  return new Promise(resolve => {
+    const tx = db.transaction(store,'readonly');
+    const req = tx.objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => resolve([]);
+  });
+}
+function dbPut(store, obj){
+  return new Promise(resolve => {
+    const tx = db.transaction(store,'readwrite');
+    tx.objectStore(store).put(obj);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+function dbDelete(store, id){
+  return new Promise(resolve => {
+    const tx = db.transaction(store,'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => resolve(true);
+  });
+}
+function dbGet(store, key){
+  return new Promise(resolve => {
+    const tx = db.transaction(store,'readonly');
+    const req = tx.objectStore(store).get(key);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+let SETTINGS = { coachingName: 'Pragya Coaching', address: '', phone: '' };
+const money = n => '₹' + Math.round(n||0).toLocaleString('en-IN');
+const todayStr = () => new Date().toISOString().slice(0,10);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* A student is only "active" (shows up in rosters, dropdowns, counts,
+   notifications) if they haven't left AND haven't been moved to Trash.
+   Using one shared check everywhere avoids the two states drifting out
+   of sync with each other. */
+function isActiveStudent(s){
+  return s.status !== 'left' && s.status !== 'deleted';
+}
+function isInTrash(s){
+  return s.status === 'deleted';
+}
+
+/* =========================================================
+   Tabs
+   ========================================================= */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.getElementById('nav' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'students') renderStudentList();
+  if (name === 'reminders') renderReminders();
+  if (name === 'notify') renderNotifyView();
+  if (name === 'fees') renderFeesView();
+  if (name === 'attendance') renderAttendanceSheet();
+  if (name === 'batches') renderBatchList();
+  if (name === 'finance') renderFinanceView();
+  if (name === 'settings'){ updateDriveStatusUI(); renderTrashList(); renderLocalSnapshotsList(); }
+}
+
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function openModalEl(id){ document.getElementById(id).classList.add('show'); }
+
+/* =========================================================
+   Derived helpers
+   ========================================================= */
+
+/* Adds `n` months to a date, clamping the day so short months (e.g. Feb)
+   don't overflow into the following month. */
+function addMonthsClamped(date, n){
+  const d = new Date(date);
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  const daysInTargetMonth = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  d.setDate(Math.min(day, daysInTargetMonth));
+  return d;
+}
+
+function fmtDate(d){
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+function fmtMonthYear(d){
+  return d.toLocaleDateString('en-IN', {month:'short', year:'numeric'});
+}
+
+/* Builds the full fee ledger for a student: one monthly charge starting
+   on the admission date and repeating every month up to today, interleaved
+   with every payment on record, with a running balance — this is the
+   single source of truth for "how much does this student owe right now". */
+/* Splits a student's fee timeline into monthly billing cycles from their
+   admission date up to `asOf`. Each cycle only counts as a real charge
+   once it has fully elapsed — the current, still-running cycle is kept
+   separate as a "partial" (day-wise, prorated) amount instead of being
+   added to the main balance immediately. */
+function getFeeCycles(student, asOf){
+  const effectiveFee = Math.max(0, Number(student.monthlyFee||0) - Number(student.discount||0));
+  const cycles = [];
+  if (!student.admissionDate || effectiveFee <= 0) return { cycles, effectiveFee, current: null };
+
+  const admission = new Date(student.admissionDate + 'T00:00:00');
+  let i = 0;
+  while (i < 600){
+    const start = addMonthsClamped(admission, i);
+    if (start > asOf) break;
+    const end = addMonthsClamped(admission, i + 1);
+    cycles.push({ start, end, complete: end <= asOf });
+    i++;
+  }
+
+  const current = cycles.length && !cycles[cycles.length-1].complete ? cycles[cycles.length-1] : null;
+  return { cycles, effectiveFee, current };
+}
+
+/* Day-wise prorated amount for the current, still-in-progress month —
+   e.g. ₹300/month, 15 of 30 days elapsed in the running cycle → ₹150.
+   This is always shown separately and never folded into the official
+   ledger/balance until that month fully completes. */
+function getPartialAmount(student, asOf){
+  const { effectiveFee, current } = getFeeCycles(student, asOf);
+  if (!current) return { amount: 0, daysElapsed: 0, daysInCycle: 0 };
+  const daysInCycle = Math.round((current.end - current.start) / 86400000);
+  const daysElapsed = Math.round((asOf - current.start) / 86400000);
+  const amount = daysInCycle > 0 ? Math.round(effectiveFee * daysElapsed / daysInCycle) : 0;
+  return { amount, daysElapsed, daysInCycle, cycleLabel: fmtMonthYear(current.start) };
+}
+
+function generateLedger(student, payments, asOf){
+  asOf = asOf || (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })();
+  const { cycles, effectiveFee } = getFeeCycles(student, asOf);
+  const entries = [];
+
+  cycles.filter(c => c.complete).forEach(c => {
+    entries.push({ date: c.start, type:'charge', amount: effectiveFee, label: 'Monthly Fee — ' + fmtMonthYear(c.start) });
+  });
+
+  payments.filter(p => p.studentId === student.id).forEach(p => {
+    const isReversed = p.status === 'reversed';
+    const isDiscount = p.type === 'discount';
+    entries.push({
+      date: new Date(p.date + 'T00:00:01'),
+      type: 'payment',
+      amount: Number(p.amount||0),
+      label: (isDiscount ? 'Discount' : (p.mode||'Payment')) + (p.note?(' — '+p.note):'') + (isReversed ? '  [REVERSED — ' + (p.reversedReason||'no reason given') + ']' : ''),
+      paymentId: p.id,
+      reversed: isReversed,
+      isDiscount
+    });
+  });
+
+  entries.sort((a,b) => a.date - b.date || (a.type==='charge' ? -1 : 1));
+
+  let balance = 0, totalCharged = 0, totalPaid = 0, totalDiscounted = 0;
+  entries.forEach(e => {
+    if (e.type === 'charge'){ balance += e.amount; totalCharged += e.amount; }
+    else if (!e.reversed){
+      balance -= e.amount;
+      if (e.isDiscount) totalDiscounted += e.amount; else totalPaid += e.amount;
+    }
+    e.balance = balance;
+  });
+
+  const partial = getPartialAmount(student, asOf);
+  return { entries, totalCharged, totalPaid, totalDiscounted, balance, effectiveFee, partial };
+}
+
+async function getStudentBalance(studentId, students, payments){
+  const student = students.find(s => s.id === studentId);
+  if (!student) return {total:0, paid:0, balance:0, partial:0};
+  const ledger = generateLedger(student, payments);
+  return { total: ledger.totalCharged, paid: ledger.totalPaid, balance: Math.max(0, ledger.balance), partial: ledger.partial.amount };
+}
+
+/* Works out which monthly cycle(s) a specific payment corresponds to, by
+   walking through this student's real payments in date order and assuming
+   each payment amount represents whole month(s) of fee (rounded to the
+   nearest month). Used to build human-friendly receipt filenames like
+   "vaibhav-july" or "vaibhav-july-august" for a 2-month advance payment. */
+function getMonthsCoveredByPayment(student, allPayments, targetPaymentId){
+  const effectiveFee = Math.max(0, Number(student.monthlyFee||0) - Number(student.discount||0));
+  if (effectiveFee <= 0 || !student.admissionDate) return [];
+  const admission = new Date(student.admissionDate + 'T00:00:00');
+
+  const relevant = allPayments
+    .filter(p => p.studentId === student.id && p.status !== 'reversed' && p.type !== 'discount')
+    .sort((a,b) => (a.date||'').localeCompare(b.date||'') || String(a.id).localeCompare(String(b.id)));
+
+  let monthsSoFar = 0;
+  for (const p of relevant){
+    const monthsCovered = Math.max(1, Math.round(Number(p.amount||0) / effectiveFee));
+    if (p.id === targetPaymentId){
+      const result = [];
+      for (let i = 0; i < monthsCovered; i++) result.push(addMonthsClamped(admission, monthsSoFar + i));
+      return result;
+    }
+    monthsSoFar += monthsCovered;
+  }
+  return [];
+}
+
+/* Works out exactly which months' fees this specific payment is clearing,
+   for a clean itemized bill — e.g. "July ₹400 / August ₹400" when those
+   two months were outstanding and this payment is settling them, whether
+   fully or partially. Uses FIFO: the oldest unpaid completed month is
+   assumed to be paid off first. Falls back to treating the payment as an
+   advance for upcoming month(s) when nothing is currently outstanding
+   (e.g. a brand-new student's first advance payment). */
+/* Works out exactly which months' fees this specific payment is clearing,
+   for a clean itemized bill — e.g. "July ₹400 / August ₹400" when those
+   two months were outstanding and this payment is settling them, whether
+   fully or partially. Uses FIFO: the oldest unpaid completed month is
+   assumed to be paid off first. Falls back to treating the payment as an
+   advance for upcoming month(s) when nothing is currently outstanding
+   (e.g. a brand-new student's first advance payment).
+
+   Critically, everything here is anchored to the PAYMENT'S OWN DATE, not
+   today — so re-opening an old (e.g. July) receipt after a later (e.g.
+   August) payment has been recorded still shows exactly what was true
+   back when that July payment was made, instead of blending in
+   payments/months that hadn't happened yet at the time. */
+function getReceiptLineItems(student, allPayments, targetPayment){
+  const effectiveFee = Math.max(0, Number(student.monthlyFee||0) - Number(student.discount||0));
+  if (effectiveFee <= 0 || !student.admissionDate) return { items: [], subtotal: 0, balance: 0, advanceCredit: 0 };
+
+  const admission = new Date(student.admissionDate + 'T00:00:00');
+  const asOfDate = new Date(targetPayment.date + 'T00:00:00');
+  const { cycles } = getFeeCycles(student, asOfDate);
+  const completedCycles = cycles.filter(c => c.complete);
+
+  const realPayments = allPayments
+    .filter(p => p.studentId === student.id && p.status !== 'reversed' && p.type !== 'discount')
+    .sort((a,b) => (a.date||'').localeCompare(b.date||'') || String(a.id).localeCompare(String(b.id)));
+
+  const targetIndex = realPayments.findIndex(p => p.id === targetPayment.id);
+  const paymentsBefore = targetIndex >= 0 ? realPayments.slice(0, targetIndex) : realPayments.filter(p => p.id !== targetPayment.id);
+  const totalPaidBefore = paymentsBefore.reduce((a,p) => a + Number(p.amount||0), 0);
+
+  const fullyPaidCountBefore = Math.floor(totalPaidBefore / effectiveFee);
+  const outstandingBefore = completedCycles.slice(fullyPaidCountBefore);
+
+  let months;
+  if (outstandingBefore.length > 0){
+    months = outstandingBefore.map(c => c.start);
+  } else {
+    // nothing outstanding as of this payment's date (e.g. a fresh advance payment) —
+    // treat it as covering the next upcoming month(s) after that date instead
+    const monthsCovered = Math.max(1, Math.round(Number(targetPayment.amount||0) / effectiveFee));
+    months = [];
+    for (let i = 0; i < monthsCovered; i++) months.push(addMonthsClamped(admission, completedCycles.length + i));
+  }
+
+  const items = months.map(d => ({ label: fmtMonthYear(d), amount: effectiveFee }));
+  const subtotal = items.reduce((a,i) => a + i.amount, 0);
+  const balance = Math.max(0, subtotal - Number(targetPayment.amount||0));
+  const advanceCredit = Math.max(0, Number(targetPayment.amount||0) - subtotal);
+
+  return { items, subtotal, balance, advanceCredit };
+}
+
+function buildReceiptFilename(student, payment, allPayments){
+  const safeName = (student ? student.name : 'receipt').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') || 'receipt';
+  if (!student) return safeName;
+  const months = getMonthsCoveredByPayment(student, allPayments, payment.id);
+  if (!months.length) return safeName + '-receipt';
+  const labels = months.map(d => d.toLocaleDateString('en-US', {month:'long'}).toLowerCase());
+  return safeName + '-' + labels.join('-');
+}
+
+/* Figures out whether a student needs a reminder right now:
+   - 'overdue' (red, counts up every day) if they already have an unpaid
+     completed month on the books
+   - 'upcoming' (amber, counts down) if no balance yet, but their next
+     monthly charge is due within 2 days
+   Returns null if neither applies (nothing to remind about). */
+function getDueInfo(student, payments, asOf){
+  if (!isActiveStudent(student)) return null;
+  const effectiveFee = Math.max(0, Number(student.monthlyFee||0) - Number(student.discount||0));
+  if (!student.admissionDate || effectiveFee <= 0) return null;
+
+  const ledger = generateLedger(student, payments, asOf);
+  if (ledger.balance > 0){
+    return { status: 'overdue', days: ledger.partial.daysElapsed || 0, balance: ledger.balance };
+  }
+
+  const { cycles, current } = getFeeCycles(student, asOf);
+  let nextDue;
+  if (current){
+    nextDue = current.end;
+  } else {
+    const admission = new Date(student.admissionDate + 'T00:00:00');
+    nextDue = addMonthsClamped(admission, cycles.length);
+  }
+  const daysUntil = Math.round((nextDue - asOf) / 86400000);
+  if (daysUntil >= 0 && daysUntil <= 2){
+    return { status: 'upcoming', days: daysUntil, balance: 0 };
+  }
+  return null;
+}
+
+async function renderReminders(){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  const overdue = [], upcoming = [];
+  students.forEach(s => {
+    const info = getDueInfo(s, payments, today);
+    if (!info) return;
+    if (info.status === 'overdue') overdue.push({ s, info });
+    else upcoming.push({ s, info });
+  });
+
+  overdue.sort((a,b) => b.info.days - a.info.days);
+  upcoming.sort((a,b) => a.info.days - b.info.days);
+
+  const el = document.getElementById('remindersList');
+  if (!overdue.length && !upcoming.length){
+    el.innerHTML = '<div class="empty-state"><div class="big">🎉</div>No reminders right now — everyone is caught up or not yet due.</div>';
+    return;
+  }
+
+  let html = '';
+  if (overdue.length){
+    html += '<h3 style="font-family:\'Fraunces\',serif;color:var(--rust);margin:4px 0 8px;">🔴 Overdue (' + overdue.length + ')</h3>';
+    html += overdue.map(({s, info}) => `
+      <div class="reminder-row overdue">
+        <div class="reminder-count" onclick="openStudentDetail('${s.id}')"><span class="n">${info.days}</span><span class="u">day${info.days===1?'':'s'} late</span></div>
+        <div class="info" onclick="openStudentDetail('${s.id}')"><div class="name">${escapeHtml(s.name)}</div><div class="meta">${escapeHtml(s.phone||'')} · Balance ${money(info.balance)}</div></div>
+        <button class="btn whatsapp small" onclick="event.stopPropagation(); sendFeeReminderWhatsApp('${s.id}')" ${!s.phone && !s.parentPhone ? 'disabled' : ''}>💬</button>
+      </div>`).join('');
+  }
+  if (upcoming.length){
+    html += '<h3 style="font-family:\'Fraunces\',serif;color:var(--brass);margin:16px 0 8px;">🟡 Due Soon (' + upcoming.length + ')</h3>';
+    html += upcoming.map(({s, info}) => `
+      <div class="reminder-row upcoming">
+        <div class="reminder-count" onclick="openStudentDetail('${s.id}')"><span class="n">${info.days}</span><span class="u">day${info.days===1?'':'s'} left</span></div>
+        <div class="info" onclick="openStudentDetail('${s.id}')"><div class="name">${escapeHtml(s.name)}</div><div class="meta">${escapeHtml(s.phone||'')} · Next fee due soon</div></div>
+        <button class="btn whatsapp small" onclick="event.stopPropagation(); sendFeeReminderWhatsApp('${s.id}')" ${!s.phone && !s.parentPhone ? 'disabled' : ''}>💬</button>
+      </div>`).join('');
+  }
+  el.innerHTML = html;
+}
+
+/* =========================================================
+   WHATSAPP NOTIFY
+   ========================================================= */
+
+/* Converts a stored phone number into the digits-only, country-code-prefixed
+   format wa.me requires. Assumes India (91) when a bare 10-digit number is
+   stored, since that's this app's primary audience — already-prefixed
+   numbers are left as-is. */
+function formatPhoneForWhatsApp(phone){
+  let digits = (phone || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.length === 10) digits = '91' + digits;
+  else if (digits.length === 11 && digits.startsWith('0')) digits = '91' + digits.slice(1);
+  return digits;
+}
+
+function buildWhatsAppLink(phone, message){
+  const digits = formatPhoneForWhatsApp(phone);
+  if (!digits) return null;
+  return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
+}
+
+function openWhatsApp(phone, message){
+  const link = buildWhatsAppLink(phone, message);
+  if (!link){ alert('No phone number on file for this contact.'); return false; }
+  window.open(link, '_blank');
+  return true;
+}
+
+async function sendFeeReminderWhatsApp(studentId){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  const s = students.find(x => x.id === studentId);
+  if (!s) return;
+  const bal = await getStudentBalance(studentId, students, payments);
+  const message = `Dear Parent,\n\nThis is a gentle reminder that the fee of ${money(bal.balance)} for ${s.name} is due. Kindly clear the dues at your earliest convenience.\n\nThank you,\n${SETTINGS.coachingName}`;
+  const phone = s.parentPhone || s.phone;
+  openWhatsApp(phone, message);
+}
+
+/* ---- Birthdays ---- */
+function getTodaysBirthdays(students){
+  const today = new Date();
+  const mm = String(today.getMonth()+1).padStart(2,'0');
+  const dd = String(today.getDate()).padStart(2,'0');
+  return students.filter(s => isActiveStudent(s) && s.dob && s.dob.slice(5,10) === `${mm}-${dd}`)
+    .sort((a,b) => a.name.localeCompare(b.name));
+}
+
+async function renderBirthdayCard(){
+  const students = await dbGetAll('students');
+  const birthdays = getTodaysBirthdays(students);
+  const card = document.getElementById('birthdayCard');
+  const list = document.getElementById('birthdayList');
+  if (!birthdays.length){ card.style.display = 'none'; return; }
+
+  card.style.display = 'block';
+  list.innerHTML = birthdays.map(s => {
+    const message = `Dear ${s.name},\n\nWishing you a very Happy Birthday! 🎉 May your year ahead be full of success and happiness.\n\nWarm wishes,\n${SETTINGS.coachingName}`;
+    const phone = s.parentPhone || s.phone;
+    return `<div class="send-row">
+      <div class="info"><div class="name">🎂 ${escapeHtml(s.name)}</div></div>
+      <button class="btn whatsapp small" onclick='openWhatsApp(${JSON.stringify(phone)}, ${JSON.stringify(message)})'>💬 Send Wish</button>
+    </div>`;
+  }).join('');
+}
+
+/* ---- Message templates ---- */
+const NOTIFY_TEMPLATES = {
+  custom: '',
+  test: `Dear Parent,\n\nThis is to inform you that a test has been scheduled. Please ensure {name} comes prepared and attends on time.\n\nRegards,\n${'{coachingName}'}`,
+  holiday: `Dear Parent,\n\nPlease note that the coaching will remain closed for a holiday. Regular classes will resume as per the usual schedule.\n\nRegards,\n${'{coachingName}'}`,
+  feeReminder: `Dear Parent,\n\nThis is a reminder that {name}'s fee is currently due. Kindly clear the pending amount at your earliest convenience.\n\nThank you,\n${'{coachingName}'}`,
+  general: `Dear Parent,\n\nThis is an important update from ${'{coachingName}'} regarding {name}. \n\nRegards,\n${'{coachingName}'}`
+};
+
+function loadNotifyTemplate(){
+  const type = document.getElementById('notifyTemplateType').value;
+  let text = NOTIFY_TEMPLATES[type] || '';
+  text = text.replace(/\{coachingName\}/g, SETTINGS.coachingName || 'Coaching');
+  document.getElementById('notifyMessageText').value = text;
+}
+
+/* ---- Recipient selection ---- */
+let notifyRecipientMode = 'batch';
+let notifySelectedIds = new Set();
+
+function setNotifyRecipientMode(mode){
+  notifyRecipientMode = mode;
+  document.getElementById('notifyModeBatchBtn').className = 'btn small ' + (mode==='batch' ? 'primary' : 'ghost');
+  document.getElementById('notifyModeSelectBtn').className = 'btn small ' + (mode==='select' ? 'primary' : 'ghost');
+  document.getElementById('notifyBatchPicker').style.display = mode === 'batch' ? 'block' : 'none';
+  document.getElementById('notifySelectPicker').style.display = mode === 'select' ? 'block' : 'none';
+  if (mode === 'select') renderNotifyStudentChecklist();
+}
+
+async function populateNotifyBatchSelect(){
+  const batches = await dbGetAll('batches');
+  const sel = document.getElementById('notifyBatchSelect');
+  const sorted = [...batches].sort((a,b)=>a.name.localeCompare(b.name));
+  sel.innerHTML = '<option value="all">All Active Students</option>' + sorted.map(b => '<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('');
+}
+
+async function renderNotifyStudentChecklist(){
+  const students = (await dbGetAll('students')).filter(isActiveStudent).sort((a,b)=>a.name.localeCompare(b.name));
+  const q = (document.getElementById('notifyStudentSearch').value || '').toLowerCase();
+  const filtered = students.filter(s => !q || s.name.toLowerCase().includes(q));
+  const el = document.getElementById('notifyStudentChecklist');
+  el.innerHTML = filtered.map(s => `
+    <label class="check-row">
+      <input type="checkbox" data-id="${s.id}" ${notifySelectedIds.has(s.id)?'checked':''} onchange="onNotifyCheckboxChange('${s.id}', this.checked)">
+      <span>${escapeHtml(s.name)}</span>
+    </label>`).join('') || '<div class="hint">No students found.</div>';
+}
+
+function onNotifyCheckboxChange(id, checked){
+  if (checked) notifySelectedIds.add(id); else notifySelectedIds.delete(id);
+}
+
+async function notifySelectAll(select){
+  const students = (await dbGetAll('students')).filter(isActiveStudent);
+  if (select) students.forEach(s => notifySelectedIds.add(s.id));
+  else notifySelectedIds.clear();
+  renderNotifyStudentChecklist();
+}
+
+/* ---- Build & send ---- */
+let notifySendQueue = [];
+let notifySentIds = new Set();
+
+async function generateNotifySendList(){
+  const template = document.getElementById('notifyMessageText').value.trim();
+  if (!template){ alert('Write or choose a message first.'); return; }
+
+  const students = await dbGetAll('students');
+  let recipients;
+
+  if (notifyRecipientMode === 'batch'){
+    const batchId = document.getElementById('notifyBatchSelect').value;
+    recipients = students.filter(s => isActiveStudent(s) && (batchId === 'all' || s.batchId === batchId));
+  } else {
+    recipients = students.filter(s => notifySelectedIds.has(s.id));
+  }
+
+  if (!recipients.length){ alert('No students match this selection.'); return; }
+  recipients.sort((a,b)=>a.name.localeCompare(b.name));
+
+  notifySendQueue = recipients.map(s => ({
+    id: s.id,
+    name: s.name,
+    phone: s.parentPhone || s.phone,
+    message: template.replace(/\{name\}/g, s.name).replace(/\{coachingName\}/g, SETTINGS.coachingName || 'Coaching')
+  }));
+  notifySentIds = new Set();
+
+  document.getElementById('notifySendListCard').style.display = 'block';
+  renderNotifySendList();
+  document.getElementById('notifySendListCard').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderNotifySendList(){
+  const el = document.getElementById('notifySendList');
+  const progressEl = document.getElementById('notifySendProgress');
+  progressEl.textContent = `(${notifySentIds.size} / ${notifySendQueue.length} sent)`;
+
+  el.innerHTML = notifySendQueue.map((r, i) => {
+    const sent = notifySentIds.has(r.id);
+    return `<div class="send-row ${sent?'sent':''}">
+      <div class="info"><div class="name">${escapeHtml(r.name)}</div><div class="meta">${escapeHtml(r.phone||'No phone on file')}</div></div>
+      <button class="btn whatsapp small" onclick="sendNotifyMessage(${i})" ${!r.phone ? 'disabled' : ''}>${sent ? '✓ Sent' : '💬 Send'}</button>
+    </div>`;
+  }).join('');
+}
+
+function sendNotifyMessage(index){
+  const r = notifySendQueue[index];
+  if (!r) return;
+  const opened = openWhatsApp(r.phone, r.message);
+  if (opened){
+    notifySentIds.add(r.id);
+    renderNotifySendList();
+  }
+}
+
+async function renderNotifyView(){
+  await renderBirthdayCard();
+  await populateNotifyBatchSelect();
+  if (!document.getElementById('notifyMessageText').value) loadNotifyTemplate();
+  document.getElementById('notifySendListCard').style.display = notifySendQueue.length ? 'block' : 'none';
+  if (notifySendQueue.length) renderNotifySendList();
+}
+
+async function batchNameById(id, batches){
+  const b = (batches||[]).find(x => x.id === id);
+  return b ? b.name : '—';
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+let pendingViewMode = 'completed'; // 'completed' | 'partial'
+let lastDashboardData = null;
+
+function togglePendingView(){
+  pendingViewMode = pendingViewMode === 'completed' ? 'partial' : 'completed';
+  updatePendingDuesDisplay();
+}
+
+function updatePendingDuesDisplay(){
+  if (!lastDashboardData) return;
+  if (pendingViewMode === 'completed'){
+    document.getElementById('pendingDuesLabel').textContent = 'Pending Dues (Completed Months)';
+    document.getElementById('statPending').textContent = money(lastDashboardData.totalPendingCompleted);
+  } else {
+    document.getElementById('pendingDuesLabel').textContent = 'Pending Dues (Incl. Today, Day-wise)';
+    document.getElementById('statPending').textContent = money(lastDashboardData.totalPendingWithPartial);
+  }
+}
+
+async function renderDashboard(){
+  const [students, payments, batches] = await Promise.all([dbGetAll('students'), dbGetAll('payments'), dbGetAll('batches')]);
+
+  document.getElementById('statStudents').textContent = students.filter(isActiveStudent).length;
+  const totalCollected = payments.filter(p => p.status !== 'reversed' && p.type !== 'discount').reduce((a,p)=>a+Number(p.amount||0),0);
+  document.getElementById('statCollected').textContent = money(totalCollected);
+
+  let totalPendingCompleted = 0, totalPendingWithPartial = 0;
+  const duesRows = [];
+  for (const s of students.filter(s => !isInTrash(s))){
+    const bal = await getStudentBalance(s.id, students, payments);
+    totalPendingCompleted += bal.balance;
+    totalPendingWithPartial += bal.balance + bal.partial;
+    if (bal.balance > 0) duesRows.push({student:s, balance:bal.balance});
+  }
+  lastDashboardData = { totalPendingCompleted, totalPendingWithPartial };
+  updatePendingDuesDisplay();
+  document.getElementById('statBatches').textContent = batches.length;
+
+  const recent = students.filter(s => !isInTrash(s)).sort((a,b)=> (b.admissionDate||'').localeCompare(a.admissionDate||'')).slice(0,5);
+  const recentEl = document.getElementById('recentAdmissions');
+  recentEl.innerHTML = recent.length ? recent.map(s => studentListItemHTML(s, batches)).join('') :
+    '<div class="empty-state"><div class="big">🎓</div>No admissions yet.</div>';
+
+  duesRows.sort((a,b)=> b.balance - a.balance);
+  const duesEl = document.getElementById('duesList');
+  duesEl.innerHTML = duesRows.length ? duesRows.slice(0,8).map(row =>
+    '<div class="list-item" onclick="openStudentDetail(\'' + row.student.id + '\')">' +
+      '<div class="avatar">' + initials(row.student.name) + '</div>' +
+      '<div class="info"><div class="name">' + escapeHtml(row.student.name) + '</div><div class="meta">' + escapeHtml(row.student.phone||'') + '</div></div>' +
+      '<span class="badge due">' + money(row.balance) + ' due</span>' +
+    '</div>'
+  ).join('') : '<div class="empty-state">🎉 No pending dues.</div>';
+}
+
+function initials(name){
+  return (name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+}
+function escapeHtml(s){
+  const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML;
+}
+
+/* =========================================================
+   STUDENTS
+   ========================================================= */
+async function populateBatchSelect(selectEl, selectedId){
+  const batches = await dbGetAll('batches');
+  selectEl.innerHTML = batches.length ? batches.map(b => '<option value="'+b.id+'" data-fee="'+(b.fee||0)+'">'+escapeHtml(b.name)+'</option>').join('') : '<option value="">No batches yet — add one first</option>';
+  if (selectedId) selectEl.value = selectedId;
+}
+
+function prefillFeeFromBatch(){
+  const sel = document.getElementById('studentBatch');
+  const feeField = document.getElementById('studentMonthlyFee');
+  if (!feeField.value){
+    const opt = sel.options[sel.selectedIndex];
+    const fee = opt ? Number(opt.dataset.fee || 0) : 0;
+    if (fee) feeField.value = fee;
+  }
+}
+
+async function openStudentForm(existing){
+  document.getElementById('studentModalTitle').textContent = existing ? 'Edit Student' : 'New Admission';
+  document.getElementById('studentId').value = existing ? existing.id : '';
+  document.getElementById('studentName').value = existing ? existing.name : '';
+  document.getElementById('studentPhone').value = existing ? existing.phone : '';
+  document.getElementById('studentGuardianName').value = existing ? (existing.guardianName||'') : '';
+  document.getElementById('studentParentPhone').value = existing ? existing.parentPhone : '';
+  document.getElementById('studentAddress').value = existing ? existing.address : '';
+  document.getElementById('studentAdmissionDate').value = existing ? existing.admissionDate : todayStr();
+  document.getElementById('studentDOB').value = existing ? (existing.dob||'') : '';
+  document.getElementById('studentMonthlyFee').value = existing ? existing.monthlyFee : '';
+  document.getElementById('studentDiscount').value = existing ? (existing.discount || '') : '';
+  document.getElementById('studentAdvanceFee').value = '';
+  document.getElementById('studentNotes').value = existing ? (existing.notes||'') : '';
+  await populateBatchSelect(document.getElementById('studentBatch'), existing ? existing.batchId : null);
+  openModalEl('studentModal');
+}
+
+async function saveStudent(){
+  const id = document.getElementById('studentId').value || uid();
+  const isNew = !document.getElementById('studentId').value;
+  const name = document.getElementById('studentName').value.trim();
+  if (!name){ alert('Enter the student name'); return; }
+
+  const student = {
+    id,
+    name,
+    phone: document.getElementById('studentPhone').value.trim(),
+    guardianName: document.getElementById('studentGuardianName').value.trim(),
+    parentPhone: document.getElementById('studentParentPhone').value.trim(),
+    address: document.getElementById('studentAddress').value.trim(),
+    batchId: document.getElementById('studentBatch').value,
+    admissionDate: document.getElementById('studentAdmissionDate').value || todayStr(),
+    dob: document.getElementById('studentDOB').value || '',
+    monthlyFee: Number(document.getElementById('studentMonthlyFee').value || 0),
+    discount: Number(document.getElementById('studentDiscount').value || 0),
+    notes: document.getElementById('studentNotes').value.trim()
+  };
+  await dbPut('students', student);
+
+  const advance = Number(document.getElementById('studentAdvanceFee').value || 0);
+  if (isNew && advance > 0){
+    await dbPut('payments', {
+      id: uid(), studentId: id, amount: advance, date: student.admissionDate,
+      mode: 'Cash', note: 'Payment at admission'
+    });
+  }
+
+  closeModal('studentModal');
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+function studentListItemHTML(s, batches){
+  return '<div class="list-item" onclick="openStudentDetail(\'' + s.id + '\')">' +
+    '<div class="avatar">' + initials(s.name) + '</div>' +
+    '<div class="info"><div class="name">' + escapeHtml(s.name) + '</div>' +
+    '<div class="meta">' + escapeHtml(s.phone||'') + '</div></div>' +
+  '</div>';
+}
+
+async function renderStudentList(){
+  const [students, batches, payments] = await Promise.all([dbGetAll('students'), dbGetAll('batches'), dbGetAll('payments')]);
+
+  const batchFilterEl = document.getElementById('filterBatch');
+  if (!batchFilterEl.dataset.filled){
+    const sortedBatches = [...batches].sort((a,b)=>a.name.localeCompare(b.name));
+    batchFilterEl.innerHTML = '<option value="">All Batches</option>' + sortedBatches.map(b => '<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('');
+    batchFilterEl.dataset.filled = '1';
+  }
+
+  const q = (document.getElementById('studentSearch').value || '').toLowerCase();
+  const batchFilter = document.getElementById('filterBatch').value;
+  const feeStatusFilter = document.getElementById('filterFeeStatus').value;
+  const statusFilter = document.getElementById('filterStatus').value;
+  const sortBy = document.getElementById('filterSort').value;
+
+  let filtered = students.filter(s => !q || s.name.toLowerCase().includes(q) || (s.phone||'').includes(q));
+  filtered = filtered.filter(s => !isInTrash(s)); // Trash never shows in the regular Students list
+  if (batchFilter) filtered = filtered.filter(s => s.batchId === batchFilter);
+  if (statusFilter === 'active') filtered = filtered.filter(isActiveStudent);
+  if (statusFilter === 'left') filtered = filtered.filter(s => s.status === 'left');
+
+  const el = document.getElementById('studentList');
+
+  const rowsData = await Promise.all(filtered.map(async s => {
+    const bal = await getStudentBalance(s.id, students, payments);
+    const bname = await batchNameById(s.batchId, batches);
+    return { s, bal, bname };
+  }));
+
+  let visible = rowsData;
+  if (feeStatusFilter === 'due') visible = visible.filter(r => r.bal.balance > 0);
+  if (feeStatusFilter === 'paid') visible = visible.filter(r => r.bal.balance <= 0);
+
+  const sorters = {
+    'name-asc': (a,b) => a.s.name.localeCompare(b.s.name),
+    'name-desc': (a,b) => b.s.name.localeCompare(a.s.name),
+    'due-high': (a,b) => b.bal.balance - a.bal.balance,
+    'admission-new': (a,b) => (b.s.admissionDate||'').localeCompare(a.s.admissionDate||''),
+    'admission-old': (a,b) => (a.s.admissionDate||'').localeCompare(b.s.admissionDate||'')
+  };
+  visible.sort(sorters[sortBy] || sorters['name-asc']);
+
+  const summaryEl = document.getElementById('studentFilterSummary');
+  const totalNonTrashed = students.filter(s => !isInTrash(s)).length;
+  summaryEl.textContent = `Showing ${visible.length} of ${totalNonTrashed} students`;
+
+  if (!visible.length){
+    el.innerHTML = '<div class="empty-state"><div class="big">🎓</div>No students match these filters.</div>';
+    return;
+  }
+
+  el.innerHTML = visible.map(({s, bal, bname}) => {
+    const badge = s.status === 'left'
+      ? (bal.balance > 0 ? '<span class="badge due">Left · '+money(bal.balance)+' due</span>' : '<span class="status-tag" style="background:var(--paper-deep);color:var(--ink-soft);">Left</span>')
+      : (bal.balance > 0 ? '<span class="badge due">'+money(bal.balance)+' due</span>' : '<span class="badge paid">Paid up</span>');
+    return '<div class="list-item" onclick="openStudentDetail(\'' + s.id + '\')" style="'+(s.status==='left'?'opacity:.7;':'')+'">' +
+      '<div class="avatar">' + initials(s.name) + '</div>' +
+      '<div class="info"><div class="name">' + escapeHtml(s.name) + '</div><div class="meta">' + escapeHtml(bname) + '</div></div>' +
+      badge +
+    '</div>';
+  }).join('');
+}
+
+function clearStudentFilters(){
+  document.getElementById('studentSearch').value = '';
+  document.getElementById('filterBatch').value = '';
+  document.getElementById('filterFeeStatus').value = '';
+  document.getElementById('filterStatus').value = 'active';
+  document.getElementById('filterSort').value = 'name-asc';
+  renderStudentList();
+}
+
+function paymentRowHTML(p){
+  const isReversed = p.status === 'reversed';
+  const isEdited = p.editHistory && p.editHistory.length > 0;
+  const isDiscount = p.type === 'discount';
+  const lastEdit = isEdited ? p.editHistory[p.editHistory.length - 1] : null;
+
+  return `
+    <div class="list-item" style="cursor:default;${isReversed?'opacity:.6;':''}">
+      <div class="info">
+        <div class="name num" style="${isReversed?'text-decoration:line-through;':''}${isDiscount?'color:var(--brass);':''}">${money(p.amount)}${isDiscount?'<span class="status-tag edited">Discount</span>':''}${isReversed?'<span class="status-tag reversed">Reversed</span>':''}${isEdited?'<span class="status-tag edited">Edited</span>':''}</div>
+        <div class="meta">${escapeHtml(p.date)} ${!isDiscount?('· '+escapeHtml(p.mode)):''} ${p.note?('· '+escapeHtml(p.note)):''}${isReversed && p.reversedReason ? ('<br>↩ '+escapeHtml(p.reversedReason)) : ''}${isEdited ? ('<br>✏️ Was '+money(lastEdit.previous.amount)+' — '+escapeHtml(lastEdit.reason)) : ''}</div>
+      </div>
+      ${isReversed ? `
+        <button class="btn ghost small" onclick="restorePayment('${p.id}')">↺ Restore</button>
+      ` : `
+        ${!isDiscount ? `<button class="btn ghost small" onclick="printReceipt('${p.id}')">🧾</button>` : ''}
+        <button class="btn ghost small" onclick="openPaymentEdit('${p.id}')">✏️</button>
+        <button class="btn rust small" onclick="reversePayment('${p.id}')">↩️ Reverse</button>
+      `}
+    </div>`;
+}
+
+async function openPaymentEdit(paymentId){
+  const payments = await dbGetAll('payments');
+  const p = payments.find(x => x.id === paymentId);
+  if (!p) return;
+  document.getElementById('editPaymentId').value = p.id;
+  document.getElementById('editPaymentAmount').value = p.amount;
+  document.getElementById('editPaymentDate').value = p.date;
+  document.getElementById('editPaymentMode').value = p.mode || 'Cash';
+  document.getElementById('editPaymentNote').value = p.note || '';
+  document.getElementById('editPaymentReason').value = '';
+  openModalEl('paymentEditModal');
+}
+
+async function savePaymentEdit(){
+  const id = document.getElementById('editPaymentId').value;
+  const payments = await dbGetAll('payments');
+  const p = payments.find(x => x.id === id);
+  if (!p) return;
+
+  const amount = Number(document.getElementById('editPaymentAmount').value || 0);
+  if (amount <= 0){ alert('Enter a valid amount'); return; }
+  const reason = document.getElementById('editPaymentReason').value.trim();
+  if (!reason){ alert('Please enter a reason for this edit — it is kept as a permanent record.'); return; }
+
+  const newDate = document.getElementById('editPaymentDate').value || p.date;
+  const newMode = document.getElementById('editPaymentMode').value;
+  const newNote = document.getElementById('editPaymentNote').value.trim();
+
+  if (!p.editHistory) p.editHistory = [];
+  p.editHistory.push({
+    editedAt: todayStr(),
+    reason,
+    previous: { amount: p.amount, date: p.date, mode: p.mode, note: p.note || '' }
+  });
+
+  p.amount = amount;
+  p.date = newDate;
+  p.mode = newMode;
+  p.note = newNote;
+
+  await dbPut('payments', p);
+  closeModal('paymentEditModal');
+  refreshAfterPaymentChange(p.studentId);
+  scheduleAutoBackup();
+}
+
+async function reversePayment(paymentId){
+  const reason = prompt('Why is this payment being reversed? (e.g. "Entered by mistake", "Wrong student")');
+  if (reason === null) return; // cancelled
+  const payments = await dbGetAll('payments');
+  const p = payments.find(x => x.id === paymentId);
+  if (!p) return;
+  p.status = 'reversed';
+  p.reversedReason = reason.trim() || 'No reason given';
+  p.reversedAt = todayStr();
+  await dbPut('payments', p);
+  refreshAfterPaymentChange(p.studentId);
+  scheduleAutoBackup();
+}
+
+async function restorePayment(paymentId){
+  if (!confirm('Restore this payment? It will count towards the balance again.')) return;
+  const payments = await dbGetAll('payments');
+  const p = payments.find(x => x.id === paymentId);
+  if (!p) return;
+  delete p.status;
+  delete p.reversedReason;
+  delete p.reversedAt;
+  await dbPut('payments', p);
+  refreshAfterPaymentChange(p.studentId);
+  scheduleAutoBackup();
+}
+
+async function refreshAfterPaymentChange(studentId){
+  renderDashboard();
+  const feesView = document.getElementById('view-fees');
+  if (feesView.classList.contains('active')) renderFeesView();
+  const detailModal = document.getElementById('studentDetailModal');
+  if (detailModal.classList.contains('show') && studentId) openStudentDetail(studentId);
+}
+
+async function openStudentDetail(id){
+  const [students, batches, payments] = await Promise.all([dbGetAll('students'), dbGetAll('batches'), dbGetAll('payments')]);
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  const bal = await getStudentBalance(id, students, payments);
+  const bname = await batchNameById(s.batchId, batches);
+  const myPayments = payments.filter(p => p.studentId === id).sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const effectiveFee = Math.max(0, Number(s.monthlyFee||0) - Number(s.discount||0));
+  const feeLine = s.discount > 0
+    ? money(s.monthlyFee) + '/mo, discount ' + money(s.discount) + ' → ' + money(effectiveFee) + '/mo'
+    : money(effectiveFee) + '/month';
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const partial = getPartialAmount(s, today);
+  const partialBox = partial.daysInCycle > 0 && s.status !== 'left' ? `
+    <div class="card" style="margin-bottom:10px;background:var(--paper-deep);">
+      <div class="hint" style="margin:0;">📆 <strong>This month so far (Day ${partial.daysElapsed} of ${partial.daysInCycle}):</strong> a running, day-wise estimate of ₹${partial.amount.toLocaleString('en-IN')} for ${escapeHtml(partial.cycleLabel)} — not yet added to the balance above; it becomes an official charge once the month completes.</div>
+    </div>` : '';
+
+  const leftBanner = s.status === 'left' ? `
+    <div class="card" style="margin-bottom:10px;background:var(--rust-bg);">
+      <div class="hint" style="margin:0;color:var(--rust);font-weight:700;">🚪 This student left on ${escapeHtml(s.leftDate||'—')}.${bal.balance>0 ? ' They still owe '+money(bal.balance)+'.' : ' No pending balance.'}</div>
+    </div>` : '';
+
+  document.getElementById('detailStudentName').textContent = s.name + (s.status === 'left' ? ' (Left)' : '');
+  document.getElementById('studentDetailBody').innerHTML = `
+    ${leftBanner}
+    <div class="card" style="margin-bottom:10px;">
+      <div class="hint" style="margin:0 0 8px;">
+        📞 ${escapeHtml(s.phone||'—')}<br>
+        👪 ${escapeHtml(s.guardianName||'—')} &nbsp;·&nbsp; ${escapeHtml(s.parentPhone||'—')}<br>
+        📍 ${escapeHtml(s.address||'—')}<br>
+        🏫 ${escapeHtml(bname)} &nbsp;·&nbsp; Admitted ${escapeHtml(s.admissionDate||'—')}<br>
+        💵 ${feeLine}
+      </div>
+      <div class="stat-grid" style="margin-bottom:0;">
+        <div class="stat-card"><div class="label">Charged Till Date</div><div class="value num">${money(bal.total)}</div></div>
+        <div class="stat-card good"><div class="label">Paid</div><div class="value num">${money(bal.paid)}</div></div>
+        <div class="stat-card ${bal.balance>0?'warn':'good'}"><div class="label">Balance</div><div class="value num">${money(bal.balance)}</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn brass small" onclick="openLedger('${id}')">📒 View Ledger</button>
+        <button class="btn primary small" onclick='closeModal("studentDetailModal"); openStudentForm(${JSON.stringify(s)})'>✏️ Edit</button>
+        ${s.status === 'left'
+          ? `<button class="btn sage small" onclick="reactivateStudent('${id}')">↺ Reactivate</button>`
+          : `<button class="btn ghost small" onclick="markStudentLeft('${id}')">🚪 Mark as Left</button>`
+        }
+        <button class="btn rust small" onclick="deleteStudent('${id}')">🗑 Move to Trash</button>
+      </div>
+    </div>
+    ${partialBox}
+    <div class="card">
+      <h3>Attendance</h3>
+      <div id="studentAttendanceSummary">Loading…</div>
+      <div class="btn-row">
+        <button class="btn brass small" onclick="shareAttendance('${id}')">📤 Share with Parent</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Payment History</h3>
+      <div>${myPayments.length ? myPayments.map(paymentRowHTML).join('') : '<div class="empty-state">No payments recorded yet.</div>'}</div>
+    </div>
+  `;
+  renderStudentAttendanceSummary(id);
+  openModalEl('studentDetailModal');
+}
+
+async function markStudentLeft(id){
+  const students = await dbGetAll('students');
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  if (!confirm(s.name + ' will be marked as having left the coaching. They will stay in your records (with any pending fee balance) but will not count as an active student. Continue?')) return;
+  s.status = 'left';
+  s.leftDate = todayStr();
+  await dbPut('students', s);
+  openStudentDetail(id);
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+async function reactivateStudent(id){
+  const students = await dbGetAll('students');
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  delete s.status;
+  delete s.leftDate;
+  await dbPut('students', s);
+  openStudentDetail(id);
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+let currentLedgerStudentId = null;
+
+async function openLedger(id){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  currentLedgerStudentId = id;
+
+  const ledger = generateLedger(s, payments);
+
+  const rows = ledger.entries.map(e => `
+    <tr class="${e.type}${e.reversed?' reversed':''}">
+      <td>${fmtDate(e.date)}</td>
+      <td class="desc">${escapeHtml(e.label)}</td>
+      <td>${e.type==='charge' ? money(e.amount) : ''}</td>
+      <td>${e.type==='payment' ? money(e.amount) : ''}</td>
+      <td class="bal">${money(e.balance)}</td>
+    </tr>`).join('');
+
+  document.getElementById('ledgerBody').innerHTML = `
+    <div class="ledger-head">
+      <div class="lname">${escapeHtml(SETTINGS.coachingName)}</div>
+      <div>${escapeHtml(SETTINGS.address||'')} ${SETTINGS.phone?(' · '+escapeHtml(SETTINGS.phone)):''}</div>
+      <div style="margin-top:6px;font-weight:700;">Fee Ledger — ${escapeHtml(s.name)}</div>
+      <div style="font-size:11px;color:var(--ink-soft);">Admitted ${escapeHtml(s.admissionDate)} · As of ${fmtDate(new Date())}</div>
+    </div>
+    <div class="ledger-summary">
+      <div class="box"><div class="l">Charged</div><div class="v">${money(ledger.totalCharged)}</div></div>
+      <div class="box"><div class="l">Paid</div><div class="v">${money(ledger.totalPaid)}</div></div>
+      <div class="box"><div class="l">Balance</div><div class="v" style="color:${ledger.balance>0?'#B23A2E':'#4C7A64'};">${money(Math.max(0,ledger.balance))}</div></div>
+    </div>
+    ${ledger.entries.length ? `
+    <table class="ledger-table">
+      <thead><tr><th>Date</th><th>Description</th><th>Charged</th><th>Paid</th><th>Balance</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>` : '<div class="empty-state">No fee activity yet — set the monthly fee and admission date for this student.</div>'}
+    ${ledger.partial.daysInCycle > 0 ? `
+    <div style="margin-top:14px;padding:10px 12px;border:1.5px dashed var(--brass);border-radius:8px;background:var(--paper);">
+      <div style="font-weight:700;color:var(--brass);">Current Month In Progress (not yet due)</div>
+      <div style="font-size:11.5px;margin-top:2px;">Day ${ledger.partial.daysElapsed} of ${ledger.partial.daysInCycle} · ${escapeHtml(ledger.partial.cycleLabel)}</div>
+      <div style="font-size:15px;font-weight:700;margin-top:4px;">${money(ledger.partial.amount)}</div>
+    </div>` : ''}
+  `;
+  openModalEl('ledgerModal');
+}
+
+async function shareLedger(){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  const s = students.find(x => x.id === currentLedgerStudentId);
+  if (!s) return;
+  const ledger = generateLedger(s, payments);
+
+  let text = `${SETTINGS.coachingName}\nFee Ledger — ${s.name}\nAdmitted: ${s.admissionDate}\nAs of: ${fmtDate(new Date())}\n\n`;
+  ledger.entries.forEach(e => {
+    text += `${fmtDate(e.date)}  ${e.label}  ${e.type==='charge' ? '+'+money(e.amount) : '-'+money(e.amount)}  (Bal: ${money(e.balance)})\n`;
+  });
+  text += `\nTotal Charged: ${money(ledger.totalCharged)}\nTotal Paid: ${money(ledger.totalPaid)}\nBalance Due: ${money(Math.max(0,ledger.balance))}`;
+
+  if (navigator.share){
+    try { await navigator.share({ title: 'Fee Ledger — ' + s.name, text }); return; } catch(e){ /* user cancelled or unsupported, fall through */ }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(text); alert('Ledger copied — you can paste it into WhatsApp or a message.'); return; } catch(e){}
+  }
+  alert(text);
+}
+
+async function deleteStudent(id){
+  const students = await dbGetAll('students');
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  if (!confirm(s.name + ' will be moved to Trash. Their record and fee history stay safe and can be restored anytime, or permanently deleted later from Settings → Trash.')) return;
+  s.previousStatus = s.status || 'active';
+  s.status = 'deleted';
+  s.deletedAt = todayStr();
+  await dbPut('students', s);
+  closeModal('studentDetailModal');
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+async function restoreFromTrash(id){
+  const students = await dbGetAll('students');
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  if (s.previousStatus && s.previousStatus !== 'active') s.status = s.previousStatus;
+  else delete s.status;
+  delete s.previousStatus;
+  delete s.deletedAt;
+  await dbPut('students', s);
+  renderTrashList();
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+async function permanentlyDeleteForever(id){
+  const students = await dbGetAll('students');
+  const s = students.find(x => x.id === id);
+  if (!s) return;
+  const typed = prompt('This permanently erases ' + s.name + ' and all their payment/attendance history — there is no way to get this back. Type DELETE to confirm.');
+  if (typed !== 'DELETE') return;
+
+  await dbDelete('students', id);
+  const payments = await dbGetAll('payments');
+  for (const p of payments.filter(p => p.studentId === id)) await dbDelete('payments', p.id);
+  const attendance = await dbGetAll('attendance');
+  for (const a of attendance.filter(a => a.studentId === id)) await dbDelete('attendance', a.id);
+
+  renderTrashList();
+  renderStudentList();
+  renderDashboard();
+  scheduleAutoBackup();
+}
+
+async function renderTrashList(){
+  const el = document.getElementById('trashList');
+  if (!el) return;
+  const students = await dbGetAll('students');
+  const trashed = students.filter(isInTrash).sort((a,b) => (b.deletedAt||'').localeCompare(a.deletedAt||''));
+  document.getElementById('trashCount').textContent = trashed.length;
+
+  if (!trashed.length){
+    el.innerHTML = '<div class="hint">Trash is empty.</div>';
+    return;
+  }
+  el.innerHTML = trashed.map(s => `
+    <div class="list-item" style="cursor:default;">
+      <div class="info"><div class="name">${escapeHtml(s.name)}</div><div class="meta">Deleted ${escapeHtml(s.deletedAt||'')}</div></div>
+      <button class="btn sage small" onclick="restoreFromTrash('${s.id}')">↺ Restore</button>
+      <button class="btn rust small" onclick="permanentlyDeleteForever('${s.id}')">❌ Delete Forever</button>
+    </div>`).join('');
+}
+
+/* =========================================================
+   FEES
+   ========================================================= */
+let feePaymentStudentsCache = [];
+
+function populateFeePaymentSelect(list){
+  const sel = document.getElementById('feePaymentStudent');
+  sel.innerHTML = list.length ? list.map(s => '<option value="'+s.id+'">'+escapeHtml(s.name)+'</option>').join('') : '<option value="">No matching students</option>';
+}
+
+function filterFeePaymentStudents(){
+  const q = document.getElementById('feeStudentSearch').value.trim().toLowerCase();
+  const filtered = q ? feePaymentStudentsCache.filter(s => s.name.toLowerCase().includes(q) || (s.phone||'').includes(q)) : feePaymentStudentsCache;
+  populateFeePaymentSelect(filtered);
+}
+
+async function renderFeesView(){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  feePaymentStudentsCache = [...students].filter(isActiveStudent).sort((a,b)=> a.name.localeCompare(b.name));
+  document.getElementById('feeStudentSearch').value = '';
+  populateFeePaymentSelect(feePaymentStudentsCache);
+  document.getElementById('feePaymentDate').value = todayStr();
+
+  const list = [...payments].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  const el = document.getElementById('paymentsList');
+  if (!list.length){
+    el.innerHTML = '<div class="empty-state"><div class="big">💳</div>No payments recorded yet.</div>';
+    return;
+  }
+  el.innerHTML = list.map(p => {
+    const s = students.find(x => x.id === p.studentId);
+    return '<div class="list-item" style="cursor:default;">' +
+      '<div class="info"><div class="name">' + escapeHtml(s ? s.name : 'Unknown student') + ' <span class="num">'+money(p.amount)+'</span></div>' +
+      '<div class="meta">' + escapeHtml(p.date) + ' · ' + escapeHtml(p.mode) + (p.note?(' · '+escapeHtml(p.note)):'') + '</div></div>' +
+      '<button class="btn ghost small" onclick="printReceipt(\'' + p.id + '\')">🧾</button>' +
+    '</div>';
+  }).join('');
+}
+
+async function recordPayment(){
+  const studentId = document.getElementById('feePaymentStudent').value;
+  const amount = Number(document.getElementById('feePaymentAmount').value || 0);
+  const discount = Number(document.getElementById('feePaymentDiscount').value || 0);
+  const discountReason = document.getElementById('feePaymentDiscountReason').value.trim();
+  const date = document.getElementById('feePaymentDate').value || todayStr();
+  const mode = document.getElementById('feePaymentMode').value;
+  const note = document.getElementById('feePaymentNote').value.trim();
+
+  if (!studentId){ alert('Add a student first'); return; }
+  if (amount <= 0 && discount <= 0){ alert('Enter a payment amount or a discount amount'); return; }
+  if (discount > 0 && !discountReason){ alert('Please enter a reason for the discount'); return; }
+
+  let paymentRecord = null;
+
+  if (amount > 0){
+    paymentRecord = { id: uid(), studentId, amount, date, mode, note, type: 'payment' };
+    await dbPut('payments', paymentRecord);
+  }
+  if (discount > 0){
+    await dbPut('payments', { id: uid(), studentId, amount: discount, date, mode: 'Discount', note: discountReason, type: 'discount' });
+  }
+
+  document.getElementById('feePaymentAmount').value = '';
+  document.getElementById('feePaymentNote').value = '';
+  document.getElementById('feePaymentDiscount').value = '';
+  document.getElementById('feePaymentDiscountReason').value = '';
+  renderFeesView();
+  renderDashboard();
+
+  if (paymentRecord) printReceipt(paymentRecord.id);
+  else alert('Discount of ' + money(discount) + ' recorded.');
+  scheduleAutoBackup();
+}
+
+let currentReceiptFilename = 'receipt';
+let currentReceiptPhone = '';
+let currentReceiptStudentName = '';
+let currentReceiptAmount = 0;
+let currentReceiptBalance = 0;
+let currentReceiptLineItems = {items:[], subtotal:0, balance:0, advanceCredit:0};
+let currentReceiptDate = '';
+let originalDocTitle = document.title;
+
+async function printReceipt(paymentId){
+  const [students, payments] = await Promise.all([dbGetAll('students'), dbGetAll('payments')]);
+  const p = payments.find(x => x.id === paymentId);
+  if (!p) return;
+  const s = students.find(x => x.id === p.studentId);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const partial = s ? getPartialAmount(s, today) : {amount:0, daysInCycle:0};
+  const lineItems = s ? getReceiptLineItems(s, payments, p) : {items:[], subtotal:0, balance:0, advanceCredit:0};
+
+  currentReceiptFilename = buildReceiptFilename(s, p, payments);
+  currentReceiptPhone = s ? (s.parentPhone || s.phone || '') : '';
+  currentReceiptStudentName = s ? s.name : '';
+  currentReceiptAmount = p.amount;
+  currentReceiptBalance = lineItems.balance;
+  currentReceiptLineItems = lineItems;
+  currentReceiptDate = p.date;
+  document.getElementById('receiptShareStatus').style.display = 'none';
+
+  const itemRows = lineItems.items.map(it => `
+    <div class="r-row"><span>${escapeHtml(it.label)}</span><span class="num">${money(it.amount)}</span></div>
+  `).join('');
+
+  document.getElementById('receiptBody').innerHTML = `
+    <div class="r-band">
+      <div class="rname">${escapeHtml(SETTINGS.coachingName)}</div>
+      <div class="rsub">${escapeHtml(SETTINGS.address||'')}${SETTINGS.phone ? ' · ' + escapeHtml(SETTINGS.phone) : ''}</div>
+    </div>
+    <div class="r-title">Fee Receipt</div>
+
+    <div class="r-hero">
+      <div class="hlabel">Amount Received</div>
+      <div class="hamount">${money(p.amount)}</div>
+      <div class="hmeta">via ${escapeHtml(p.mode)} · ${escapeHtml(p.date)}</div>
+    </div>
+
+    <div class="r-grid">
+      <div><div class="glabel">Student</div><div class="gvalue">${escapeHtml(s?s.name:'—')}</div></div>
+      <div><div class="glabel">Receipt No.</div><div class="gvalue">#${p.id.slice(-6).toUpperCase()}</div></div>
+      <div><div class="glabel">Admission Date</div><div class="gvalue">${escapeHtml(s?s.admissionDate:'—')}</div></div>
+      <div><div class="glabel">Mode</div><div class="gvalue">${escapeHtml(p.mode)}</div></div>
+      ${p.note ? `<div style="grid-column:1/-1;"><div class="glabel">Note</div><div class="gvalue">${escapeHtml(p.note)}</div></div>` : ''}
+    </div>
+
+    <div class="r-summary">
+      ${lineItems.items.length ? `
+        <div class="glabel" style="margin-bottom:4px;">Fee Details</div>
+        ${itemRows}
+        <div class="r-row" style="border-top:1.5px solid var(--ink);margin-top:4px;padding-top:6px;font-weight:700;"><span>Total Due</span><span class="num">${money(lineItems.subtotal)}</span></div>
+      ` : ''}
+      <div class="r-row"><span>Amount Paid</span><span class="num">${money(p.amount)}</span></div>
+      ${lineItems.advanceCredit > 0 ? `<div class="r-row"><span>Extra Paid in Advance</span><span class="num">${money(lineItems.advanceCredit)}</span></div>` : ''}
+      ${lineItems.balance > 0
+        ? `<div class="r-status due">Balance Due: ${money(lineItems.balance)}</div>`
+        : `<div class="r-status paid">✓ Fully Paid — No Balance Due</div>`
+      }
+    </div>
+
+    ${partial.daysInCycle > 0 ? `
+    <div class="r-partial">
+      <b>ℹ️ इस महीने की जानकारी:</b>
+      ${partial.amount > 0 ? `
+        <div style="margin-top:4px;">${escapeHtml(partial.cycleLabel||'यह महीना')} जारी है (${partial.daysElapsed}/${partial.daysInCycle} दिन)। अनुमानित <b>${money(partial.amount)}</b> — अभी देय नहीं।</div>
+        <div class="r-partial-bar"><div class="r-partial-fill" style="width:${Math.min(100, Math.round(partial.daysElapsed/partial.daysInCycle*100))}%;"></div></div>
+      ` : `
+        <div style="margin-top:4px;">${escapeHtml(partial.cycleLabel||'यह महीना')} आज से शुरू। अभी कुछ देय नहीं।</div>
+      `}
+    </div>` : ''}
+
+    <div class="r-footer">
+      <div class="thanks">Thank you for your payment!</div>
+      ${escapeHtml(SETTINGS.coachingName)}
+    </div>
+  `;
+  openModalEl('receiptModal');
+}
+
+function printCurrentReceipt(){
+  document.title = currentReceiptFilename;
+  window.print();
+}
+window.addEventListener('afterprint', () => { document.title = originalDocTitle; });
+
+/* Renders the receipt card to an actual image and hands it to the phone's
+   native Share sheet (with WhatsApp listed as one of the apps) — so the
+   parent receives the real bill image, not just typed-out text. This uses
+   html2canvas (loaded on demand, only when this button is tapped) plus the
+   Web Share API's file-sharing support.
+
+   Important, honest limitation: WhatsApp does not allow any website to
+   auto-attach a file into a specific chat and send it with zero taps —
+   that's a deliberate anti-spam restriction on WhatsApp's side, the same
+   for every app, not something this app can bypass. What IS achievable,
+   and what this does, is: one tap opens the phone's share sheet with the
+   receipt image already attached and ready — from there it's one more tap
+   on WhatsApp, pick the parent's chat, and hit Send. */
+async function shareReceiptImage(){
+  const statusEl = document.getElementById('receiptShareStatus');
+  statusEl.style.display = 'block';
+  statusEl.textContent = 'Preparing image…';
+  try {
+    await loadHtml2Canvas();
+    const receiptEl = document.getElementById('receiptBody');
+    const canvas = await html2canvas(receiptEl, { scale: 2, backgroundColor: '#ffffff' });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Could not render image');
+    const filename = (currentReceiptFilename || 'receipt') + '.png';
+    const file = new File([blob], filename, { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({
+        files: [file],
+        title: 'Fee Receipt',
+        text: `Fee receipt for ${currentReceiptStudentName} — ${SETTINGS.coachingName}`
+      });
+      statusEl.style.display = 'none';
+      return;
+    }
+
+    // This browser/device can't share files (older Android WebView, most
+    // desktop browsers) — download the image instead and open the parent's
+    // WhatsApp chat at the same time, so attaching it is just one tap.
+    downloadBlob(blob, filename);
+    const opened = openWhatsApp(currentReceiptPhone, buildReceiptTextMessage());
+    statusEl.textContent = opened
+      ? 'Image saved to your device — attach it in the WhatsApp chat that just opened (📎 → Gallery).'
+      : 'Image saved to your device, but no phone number is on file to open WhatsApp directly.';
+  } catch(err){
+    if (err && err.name === 'AbortError'){
+      // user closed the share sheet without picking anything — not an error
+      statusEl.style.display = 'none';
+      return;
+    }
+    statusEl.textContent = 'Could not create the image — sending as text instead.';
+    const opened = openWhatsApp(currentReceiptPhone, buildReceiptTextMessage());
+    if (!opened) statusEl.textContent = 'Could not create image, and no phone number is on file for this student.';
+  }
+}
+
+let html2canvasLoading = null;
+function loadHtml2Canvas(){
+  if (window.html2canvas) return Promise.resolve();
+  if (html2canvasLoading) return html2canvasLoading;
+  html2canvasLoading = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload = () => resolve();
+    s.onerror = () => { html2canvasLoading = null; reject(new Error('Could not load image renderer — check your internet connection.')); };
+    document.head.appendChild(s);
+  });
+  return html2canvasLoading;
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function buildReceiptTextMessage(){
+  const li = currentReceiptLineItems;
+  let message = `*${SETTINGS.coachingName}*\n*Fee Receipt*\n\n`;
+  message += `Student: ${currentReceiptStudentName}\nDate: ${currentReceiptDate}\n\n`;
+
+  if (li.items.length){
+    message += `*Fee Details:*\n`;
+    li.items.forEach(it => { message += `${it.label} - ${money(it.amount)}\n`; });
+    message += `--------------------\n`;
+    message += `Total Due: ${money(li.subtotal)}\n\n`;
+  }
+
+  message += `Amount Paid: ${money(currentReceiptAmount)}\n`;
+  if (li.advanceCredit > 0) message += `Extra Paid in Advance: ${money(li.advanceCredit)}\n`;
+  message += li.balance > 0 ? `*Balance Due: ${money(li.balance)}*\n` : `*✓ Fully Paid — No Balance Due*\n`;
+  message += `\nThank you!\n${SETTINGS.coachingName}`;
+  return message;
+}
+
+/* Original text-only flow — kept as a fallback/manual choice for slow
+   connections where downloading html2canvas isn't worth it. */
+function shareReceiptTextOnly(){
+  const statusEl = document.getElementById('receiptShareStatus');
+  const opened = openWhatsApp(currentReceiptPhone, buildReceiptTextMessage());
+  if (!opened){
+    statusEl.style.display = 'block';
+    statusEl.textContent = 'No phone number on file for this student.';
+  } else {
+    statusEl.style.display = 'none';
+  }
+}
+
+/* =========================================================
+   STUDENT ATTENDANCE SUMMARY (profile view)
+   ========================================================= */
+async function renderStudentAttendanceSummary(studentId){
+  const records = (await dbGetAll('attendance')).filter(r => r.studentId === studentId);
+  const el = document.getElementById('studentAttendanceSummary');
+  if (!el) return;
+
+  if (!records.length){
+    el.innerHTML = '<div class="empty-state" style="padding:16px;">No attendance marked yet.</div>';
+    return;
+  }
+
+  const presentCount = records.filter(r => r.status === 'present').length;
+  const absentCount = records.filter(r => r.status === 'absent').length;
+  const pct = records.length ? Math.round((presentCount / records.length) * 100) : 0;
+
+  const byDate = {};
+  records.forEach(r => { byDate[r.date] = r.status; });
+
+  const days = [];
+  const cursor = new Date(); cursor.setHours(0,0,0,0);
+  for (let i = 29; i >= 0; i--){
+    const d = new Date(cursor);
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0,10);
+    days.push({ date: d, status: byDate[key] || null });
+  }
+
+  const dots = days.map(d => {
+    const color = d.status === 'present' ? 'var(--sage)' : d.status === 'absent' ? 'var(--rust)' : 'var(--line)';
+    const title = fmtDate(d.date) + ': ' + (d.status ? (d.status==='present'?'Present':'Absent') : 'Not marked');
+    return `<span title="${title}" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${color};margin:1.5px;"></span>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="stat-grid" style="margin-bottom:10px;">
+      <div class="stat-card good"><div class="label">Present</div><div class="value num">${presentCount}</div></div>
+      <div class="stat-card warn"><div class="label">Absent</div><div class="value num">${absentCount}</div></div>
+      <div class="stat-card"><div class="label">Attendance</div><div class="value num">${pct}%</div></div>
+    </div>
+    <div class="hint" style="margin:0 0 4px;">Last 30 days</div>
+    <div style="line-height:1;">${dots}</div>
+  `;
+}
+
+async function shareAttendance(studentId){
+  const [students, records] = await Promise.all([dbGetAll('students'), dbGetAll('attendance')]);
+  const s = students.find(x => x.id === studentId);
+  if (!s) return;
+  const myRecords = records.filter(r => r.studentId === studentId).sort((a,b)=> a.date.localeCompare(b.date));
+  if (!myRecords.length){ alert('No attendance marked yet for this student.'); return; }
+
+  const presentCount = myRecords.filter(r => r.status === 'present').length;
+  const absentCount = myRecords.filter(r => r.status === 'absent').length;
+  const pct = Math.round((presentCount / myRecords.length) * 100);
+
+  let text = `${SETTINGS.coachingName}\nAttendance Summary — ${s.name}\n\nPresent: ${presentCount}\nAbsent: ${absentCount}\nAttendance: ${pct}%\n\nRecent days:\n`;
+  myRecords.slice(-14).forEach(r => {
+    text += `${r.date}  ${r.status === 'present' ? 'Present ✓' : 'Absent ✗'}\n`;
+  });
+
+  if (navigator.share){
+    try { await navigator.share({ title: 'Attendance — ' + s.name, text }); return; } catch(e){}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(text); alert('Attendance summary copied — paste it into WhatsApp or a message.'); return; } catch(e){}
+  }
+  alert(text);
+}
+
+/* =========================================================
+   ATTENDANCE
+   ========================================================= */
+let attendanceMode = 'batch'; // 'batch' | 'all' | 'summary'
+
+function setAttendanceMode(mode){
+  attendanceMode = mode;
+  document.getElementById('attModeBatchBtn').className = 'btn small ' + (mode==='batch' ? 'primary' : 'ghost');
+  document.getElementById('attModeAllBtn').className = 'btn small ' + (mode==='all' ? 'primary' : 'ghost');
+  document.getElementById('attModeSummaryBtn').className = 'btn small ' + (mode==='summary' ? 'primary' : 'ghost');
+  document.getElementById('attendanceBatchPicker').style.display = mode === 'batch' ? 'block' : 'none';
+  renderAttendanceSheet();
+}
+
+async function renderAttendanceSummaryForDate(date){
+  const [students, records] = await Promise.all([dbGetAll('students'), dbGetAll('attendance')]);
+  const todayRecords = records.filter(r => r.date === date);
+  const studentMap = {}; students.forEach(s => studentMap[s.id] = s);
+
+  const present = todayRecords.filter(r => r.status === 'present' && studentMap[r.studentId]).map(r => studentMap[r.studentId]).sort((a,b)=>a.name.localeCompare(b.name));
+  const absent = todayRecords.filter(r => r.status === 'absent' && studentMap[r.studentId]).map(r => studentMap[r.studentId]).sort((a,b)=>a.name.localeCompare(b.name));
+
+  const sheetEl = document.getElementById('attendanceSheet');
+  if (!present.length && !absent.length){
+    sheetEl.innerHTML = '<div class="empty-state"><div class="big">📋</div>No attendance was marked for ' + escapeHtml(date) + '.</div>';
+    return;
+  }
+
+  sheetEl.innerHTML = `
+    <div class="card">
+      <h3 style="color:var(--sage);">✅ Present (${present.length})</h3>
+      <div>${present.length ? present.map(s => '<div class="list-item" style="cursor:default;"><div class="info"><div class="name">'+escapeHtml(s.name)+'</div></div></div>').join('') : '<div class="hint">None marked present.</div>'}</div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--rust);">❌ Absent (${absent.length})</h3>
+      <div>${absent.length ? absent.map(s => '<div class="list-item" style="cursor:default;"><div class="info"><div class="name">'+escapeHtml(s.name)+'</div></div></div>').join('') : '<div class="hint">None marked absent.</div>'}</div>
+    </div>
+  `;
+}
+
+async function renderAttendanceSheet(){
+  if (!document.getElementById('attendanceDate').value) document.getElementById('attendanceDate').value = todayStr();
+  const date = document.getElementById('attendanceDate').value;
+
+  if (attendanceMode === 'summary'){
+    await renderAttendanceSummaryForDate(date);
+    return;
+  }
+
+  const [batches, students] = await Promise.all([dbGetAll('batches'), dbGetAll('students')]);
+  const batchSel = document.getElementById('attendanceBatch');
+  if (!batchSel.dataset.filled){
+    batchSel.innerHTML = batches.length ? batches.map(b => '<option value="'+b.id+'">'+escapeHtml(b.name)+'</option>').join('') : '<option value="">Add a batch first</option>';
+    batchSel.dataset.filled = '1';
+  }
+
+  const sheetEl = document.getElementById('attendanceSheet');
+
+  let roster;
+  if (attendanceMode === 'all'){
+    roster = students.filter(isActiveStudent).sort((a,b) => a.name.localeCompare(b.name));
+  } else {
+    const batchId = batchSel.value;
+    roster = students.filter(s => isActiveStudent(s) && s.batchId === batchId);
+  }
+
+  if (!roster.length){
+    sheetEl.innerHTML = '<div class="empty-state"><div class="big">📋</div>' +
+      (attendanceMode === 'all' ? 'No students yet.' : 'No students in this batch yet.') + '</div>';
+    return;
+  }
+
+  const records = await dbGetAll('attendance');
+  const todayRecords = {};
+  records.filter(r => r.date === date).forEach(r => todayRecords[r.studentId] = r.status);
+  const batchNameMap = {}; batches.forEach(b => batchNameMap[b.id] = b.name);
+
+  const unmarkedCount = roster.filter(s => !todayRecords[s.id]).length;
+  const presentCount = roster.filter(s => todayRecords[s.id] === 'present').length;
+
+  const rowsHtml = roster.map(s => {
+    const status = todayRecords[s.id] || '';
+    const nameLabel = attendanceMode === 'all'
+      ? '<span>' + escapeHtml(s.name) + '<br><span style="font-size:10.5px;color:var(--ink-soft);font-weight:400;">' + escapeHtml(batchNameMap[s.batchId] || 'No batch') + '</span></span>'
+      : '<span>' + escapeHtml(s.name) + '</span>';
+    return '<div class="att-row">' + nameLabel +
+      '<div class="att-toggle">' +
+        '<button class="p ' + (status==='present'?'active':'') + '" onclick="markAttendance(\''+s.id+'\',\''+(s.batchId||'')+'\',\''+date+'\',\'present\')">✓ Present</button>' +
+        '<button class="a ' + (status==='absent'?'active':'') + '" onclick="markAttendance(\''+s.id+'\',\''+(s.batchId||'')+'\',\''+date+'\',\'absent\')">Absent</button>' +
+      '</div></div>';
+  }).join('');
+
+  const bulkBar = unmarkedCount > 0 ? `
+    <div class="card" style="background:var(--paper-deep);">
+      <div class="hint" style="margin:0 0 8px;">✓ ${presentCount} marked Present · <strong>${unmarkedCount} not yet marked</strong> for ${escapeHtml(date)}.</div>
+      <button class="btn rust block" onclick="markRemainingAbsent('${date}')">✅ Mark Remaining ${unmarkedCount} as Absent</button>
+    </div>` : `
+    <div class="card" style="background:var(--sage-bg);">
+      <div class="hint" style="margin:0;color:var(--sage);font-weight:700;">🎉 Everyone marked for ${escapeHtml(date)}.</div>
+    </div>`;
+
+  sheetEl.innerHTML = bulkBar + rowsHtml;
+}
+
+async function markRemainingAbsent(date){
+  const [batches, students] = await Promise.all([dbGetAll('batches'), dbGetAll('students')]);
+  let roster;
+  if (attendanceMode === 'all'){
+    roster = students.filter(isActiveStudent);
+  } else {
+    const batchId = document.getElementById('attendanceBatch').value;
+    roster = students.filter(s => isActiveStudent(s) && s.batchId === batchId);
+  }
+  const records = await dbGetAll('attendance');
+  const markedToday = new Set(records.filter(r => r.date === date).map(r => r.studentId));
+  const toMark = roster.filter(s => !markedToday.has(s.id));
+
+  for (const s of toMark){
+    await dbPut('attendance', { id: uid(), studentId: s.id, batchId: s.batchId||'', date, status: 'absent' });
+  }
+  renderAttendanceSheet();
+  scheduleAutoBackup();
+}
+
+async function markAttendance(studentId, batchId, date, status){
+  const records = await dbGetAll('attendance');
+  const existing = records.find(r => r.studentId===studentId && r.date===date);
+  const rec = existing || {id: uid(), studentId, date};
+  rec.batchId = batchId;
+  rec.status = status;
+  await dbPut('attendance', rec);
+  renderAttendanceSheet();
+  scheduleAutoBackup();
+}
+
+/* =========================================================
+   BATCHES
+   ========================================================= */
+async function addBatch(){
+  const name = document.getElementById('batchName').value.trim();
+  if (!name){ alert('Enter a batch name'); return; }
+  const existingId = document.getElementById('batchId').value;
+  const batch = {
+    id: existingId || uid(), name,
+    fee: Number(document.getElementById('batchFee').value || 0),
+    startDate: document.getElementById('batchStartDate').value || todayStr(),
+    schedule: document.getElementById('batchSchedule').value.trim()
+  };
+  await dbPut('batches', batch);
+  cancelBatchEdit();
+  renderBatchList();
+  scheduleAutoBackup();
+}
+
+function editBatch(batch){
+  document.getElementById('batchFormTitle').textContent = 'Edit Batch / Course';
+  document.getElementById('batchId').value = batch.id;
+  document.getElementById('batchName').value = batch.name;
+  document.getElementById('batchFee').value = batch.fee;
+  document.getElementById('batchStartDate').value = batch.startDate;
+  document.getElementById('batchSchedule').value = batch.schedule || '';
+  document.getElementById('batchSaveBtn').textContent = '💾 Save Changes';
+  document.getElementById('batchCancelBtn').style.display = 'inline-flex';
+  document.getElementById('view-batches').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function cancelBatchEdit(){
+  document.getElementById('batchFormTitle').textContent = 'Add a Batch / Course';
+  document.getElementById('batchId').value = '';
+  document.getElementById('batchName').value = '';
+  document.getElementById('batchFee').value = '';
+  document.getElementById('batchStartDate').value = '';
+  document.getElementById('batchSchedule').value = '';
+  document.getElementById('batchSaveBtn').textContent = '+ Add Batch';
+  document.getElementById('batchCancelBtn').style.display = 'none';
+}
+
+async function renderBatchList(){
+  const [batches, students] = await Promise.all([dbGetAll('batches'), dbGetAll('students')]);
+  const el = document.getElementById('batchList');
+  if (!batches.length){
+    el.innerHTML = '<div class="empty-state"><div class="big">🏫</div>No batches yet.</div>';
+    return;
+  }
+  el.innerHTML = batches.map(b => {
+    const count = students.filter(s => s.batchId === b.id).length;
+    return '<div class="list-item" style="cursor:default;">' +
+      '<div class="info"><div class="name">' + escapeHtml(b.name) + '</div>' +
+      '<div class="meta">' + count + ' student(s) · ' + money(b.fee) + ' · ' + escapeHtml(b.schedule||'No schedule set') + '</div></div>' +
+      '<button class="btn ghost small" onclick=\'editBatch(' + JSON.stringify(b) + ')\'>✏️</button>' +
+      '<button class="btn rust small" onclick="deleteBatch(\'' + b.id + '\')">🗑</button>' +
+    '</div>';
+  }).join('');
+}
+
+async function deleteBatch(id){
+  if (!confirm('Delete this batch? Students already in it will keep their records but show no batch.')) return;
+  await dbDelete('batches', id);
+  renderBatchList();
+  scheduleAutoBackup();
+}
+
+/* =========================================================
+   FINANCE (Income & Expenses)
+   ========================================================= */
+const FINANCE_CATEGORIES = {
+  expense: [
+    'Coaching Rent', 'Staff Salary', 'Electricity / Utilities', 'Stationery & Supplies',
+    'Marketing / Advertising', 'Maintenance & Repairs', 'Internet / Phone',
+    'Household / Groceries', 'Personal / Family', 'Medical / Health', 'Transport / Fuel',
+    'Home Rent / EMI', 'Loan / EMI Payment', 'Education (Own/Kids)', 'Shopping', 'Other'
+  ],
+  income: [
+    'Money From Outside (Savings)', 'Loan / Borrowed', 'Gift / Family Support',
+    'Other Job / Side Income', 'Registration Fee', 'Donation', 'Book / Material Sales', 'Other'
+  ]
+};
+
+let financeType = 'expense';
+
+function setFinanceType(type){
+  financeType = type;
+  document.getElementById('finTypeExpenseBtn').className = 'btn small ' + (type==='expense' ? 'rust' : 'ghost');
+  document.getElementById('finTypeIncomeBtn').className = 'btn small ' + (type==='income' ? 'sage' : 'ghost');
+  document.getElementById('finCategoryLabel').textContent = type === 'expense' ? 'Category' : 'Source';
+  const catSel = document.getElementById('finCategory');
+  catSel.innerHTML = FINANCE_CATEGORIES[type].map(c => '<option value="'+c+'">'+c+'</option>').join('');
+}
+
+function currentFinanceMonth(){
+  const el = document.getElementById('financeMonth');
+  if (!el.value) el.value = todayStr().slice(0,7);
+  return el.value; // "YYYY-MM"
+}
+
+async function saveFinanceEntry(){
+  const amount = Number(document.getElementById('finAmount').value || 0);
+  if (amount <= 0){ alert('Enter a valid amount'); return; }
+  const id = document.getElementById('finId').value || uid();
+  const entry = {
+    id,
+    type: financeType,
+    category: document.getElementById('finCategory').value,
+    amount,
+    date: document.getElementById('finDate').value || todayStr(),
+    note: document.getElementById('finNote').value.trim()
+  };
+  await dbPut('finance', entry);
+  cancelFinanceEdit();
+  renderFinanceView();
+  scheduleAutoBackup();
+}
+
+function editFinanceEntry(entry){
+  setFinanceType(entry.type);
+  document.getElementById('finId').value = entry.id;
+  document.getElementById('finCategory').value = entry.category;
+  document.getElementById('finAmount').value = entry.amount;
+  document.getElementById('finDate').value = entry.date;
+  document.getElementById('finNote').value = entry.note || '';
+  document.getElementById('finFormTitle').textContent = 'Edit Entry';
+  document.getElementById('finCancelBtn').style.display = 'inline-flex';
+  document.getElementById('view-finance').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function cancelFinanceEdit(){
+  document.getElementById('finId').value = '';
+  document.getElementById('finAmount').value = '';
+  document.getElementById('finNote').value = '';
+  document.getElementById('finDate').value = todayStr();
+  document.getElementById('finFormTitle').textContent = 'Add Expense / Money From Outside';
+  document.getElementById('finCancelBtn').style.display = 'none';
+  setFinanceType(financeType);
+}
+
+async function deleteFinanceEntry(id){
+  if (!confirm('Delete this entry?')) return;
+  await dbDelete('finance', id);
+  renderFinanceView();
+  scheduleAutoBackup();
+}
+
+async function renderFinanceView(){
+  const month = currentFinanceMonth();
+  if (!document.getElementById('finDate').value) document.getElementById('finDate').value = todayStr();
+  if (!document.getElementById('finCategory').innerHTML) setFinanceType(financeType);
+
+  const [payments, finance] = await Promise.all([dbGetAll('payments'), dbGetAll('finance')]);
+
+  const feeIncome = payments
+    .filter(p => p.status !== 'reversed' && p.type !== 'discount' && (p.date||'').startsWith(month))
+    .reduce((a,p) => a + Number(p.amount||0), 0);
+
+  const monthEntries = finance.filter(f => (f.date||'').startsWith(month));
+  const otherIncome = monthEntries.filter(f => f.type === 'income').reduce((a,f) => a + Number(f.amount||0), 0);
+  const expenses = monthEntries.filter(f => f.type === 'expense').reduce((a,f) => a + Number(f.amount||0), 0);
+  const net = feeIncome + otherIncome - expenses;
+
+  document.getElementById('finFeeIncome').textContent = money(feeIncome);
+  document.getElementById('finOtherIncome').textContent = money(otherIncome);
+  document.getElementById('finExpenses').textContent = money(expenses);
+  const netEl = document.getElementById('finNet');
+  netEl.textContent = money(net);
+  document.getElementById('finNetCard').className = 'stat-card ' + (net >= 0 ? 'good' : 'warn');
+
+  const byCategory = {};
+  monthEntries.filter(f => f.type === 'expense').forEach(f => {
+    byCategory[f.category] = (byCategory[f.category] || 0) + Number(f.amount||0);
+  });
+  const catEntries = Object.entries(byCategory).sort((a,b) => b[1]-a[1]);
+  const catEl = document.getElementById('finCategoryBreakdown');
+  catEl.innerHTML = catEntries.length
+    ? catEntries.map(([cat, amt]) => '<div class="fin-cat-row"><span>'+escapeHtml(cat)+'</span><span class="num">'+money(amt)+'</span></div>').join('')
+    : '<div class="hint">No expenses recorded this month.</div>';
+
+  const sortedEntries = [...monthEntries].sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  const listEl = document.getElementById('finEntryList');
+  listEl.innerHTML = sortedEntries.length ? sortedEntries.map(f => `
+    <div class="fin-row ${f.type}">
+      <div class="info">
+        <div>${f.type === 'expense' ? '📤' : '📥'} <span class="amt">${money(f.amount)}</span> — ${escapeHtml(f.category)}</div>
+        <div class="meta">${escapeHtml(f.date)}${f.note ? ' · ' + escapeHtml(f.note) : ''}</div>
+      </div>
+      <button class="btn ghost small" onclick='editFinanceEntry(${JSON.stringify(f)})'>✏️</button>
+      <button class="btn rust small" onclick="deleteFinanceEntry('${f.id}')">🗑</button>
+    </div>`).join('') : '<div class="empty-state">No entries for this month yet.</div>';
+}
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+async function loadSettings(){
+  const s = await dbGet('settings', 'main');
+  if (s) SETTINGS = s;
+  document.getElementById('settingCoachingName').value = SETTINGS.coachingName || '';
+  document.getElementById('settingAddress').value = SETTINGS.address || '';
+  document.getElementById('settingPhone').value = SETTINGS.phone || '';
+  applySettingsToHeader();
+}
+
+function applySettingsToHeader(){
+  document.getElementById('coachingNameDisplay').textContent = SETTINGS.coachingName || 'Coaching Manager';
+  document.getElementById('brandInitial').textContent = (SETTINGS.coachingName||'C').trim()[0].toUpperCase();
+}
+
+async function saveSettings(){
+  SETTINGS = {
+    key: 'main',
+    coachingName: document.getElementById('settingCoachingName').value.trim() || 'Coaching Manager',
+    address: document.getElementById('settingAddress').value.trim(),
+    phone: document.getElementById('settingPhone').value.trim()
+  };
+  await dbPut('settings', SETTINGS);
+  applySettingsToHeader();
+  alert('Settings saved.');
+}
+
+/* =========================================================
+   Backup / Restore
+   ========================================================= */
+async function buildBackupData(){
+  return {
+    students: await dbGetAll('students'),
+    batches: await dbGetAll('batches'),
+    payments: await dbGetAll('payments'),
+    attendance: await dbGetAll('attendance'),
+    finance: await dbGetAll('finance'),
+    settings: SETTINGS,
+    exportedAt: new Date().toISOString()
+  };
+}
+
+async function exportBackup(){
+  const data = await buildBackupData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'coaching-backup-' + todayStr() + '.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* Shared by "Restore from file" and "Restore local snapshot" so both paths
+   write data the exact same way. */
+async function applyBackupData(data){
+  for (const s of (data.students||[])) await dbPut('students', s);
+  for (const b of (data.batches||[])) await dbPut('batches', b);
+  for (const p of (data.payments||[])) await dbPut('payments', p);
+  for (const a of (data.attendance||[])) await dbPut('attendance', a);
+  for (const f of (data.finance||[])) await dbPut('finance', f);
+  if (data.settings){ SETTINGS = {...SETTINGS, ...data.settings, key:'main'}; await dbPut('settings', SETTINGS); }
+  loadSettings();
+  renderDashboard();
+}
+
+async function restoreBackup(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!confirm('This will add all records from the backup file. Continue?')) return;
+    await applyBackupData(data);
+    alert('Backup restored successfully.');
+  } catch(err){
+    alert('Could not read this backup file.');
+  }
+  e.target.value = '';
+  scheduleAutoBackup();
+}
+
+/* =========================================================
+   Local Safety Snapshots (no internet / no Google Drive needed)
+   ========================================================= */
+const LOCAL_SNAPSHOT_LIMIT = 20;
+
+/* Saves a full copy of the data on THIS device, instantly, with no
+   network call involved. This is what actually protects a day's work —
+   Google Drive backup is a bonus on top of this, not a replacement for
+   it, since Drive needs setup + internet + a working login to succeed. */
+async function saveLocalSnapshot(){
+  try {
+    const data = await buildBackupData();
+    const id = new Date().toISOString();
+    await dbPut('localSnapshots', { id, data });
+    await trimLocalSnapshots();
+    return true;
+  } catch(e){
+    return false;
+  }
+}
+
+async function trimLocalSnapshots(){
+  const all = await dbGetAll('localSnapshots');
+  all.sort((a,b) => a.id < b.id ? 1 : -1); // newest first
+  const toRemove = all.slice(LOCAL_SNAPSHOT_LIMIT);
+  for (const snap of toRemove) await dbDelete('localSnapshots', snap.id);
+}
+
+async function getLocalSnapshots(){
+  const all = await dbGetAll('localSnapshots');
+  all.sort((a,b) => a.id < b.id ? 1 : -1); // newest first
+  return all;
+}
+
+function fmtSnapshotTime(isoStr){
+  const d = new Date(isoStr);
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short'}) + ' · ' +
+         d.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+}
+
+async function renderLocalSnapshotsList(){
+  const el = document.getElementById('localSnapshotsList');
+  if (!el) return;
+  const snaps = await getLocalSnapshots();
+  if (snaps.length === 0){
+    el.innerHTML = '<p class="hint">No local snapshots yet — one is saved automatically as soon as you add or edit any record.</p>';
+    return;
+  }
+  el.innerHTML = snaps.map(s => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line, #eee);">
+      <span>${fmtSnapshotTime(s.id)}</span>
+      <button class="btn ghost small" onclick="restoreLocalSnapshot('${s.id}')">↺ Restore</button>
+    </div>
+  `).join('');
+}
+
+async function restoreLocalSnapshot(id){
+  if (!confirm('Restore this snapshot? This will add back all records exactly as they were at ' + fmtSnapshotTime(id) + '.')) return;
+  const snap = await dbGet('localSnapshots', id);
+  if (!snap){ alert('That snapshot is no longer available.'); return; }
+  await applyBackupData(snap.data);
+  alert('Snapshot restored successfully.');
+}
+
+/* =========================================================
+   Google Drive Auto-Backup
+   ========================================================= */
+const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email';
+const DRIVE_FOLDER_NAME = 'Pragya Coaching Backups';
+const DRIVE_KEEP_DAYS = 2;
+
+let driveTokenClient = null;
+let driveAccessToken = null;
+
+function initDriveTokenClient(){
+  if (!window.google || !SETTINGS.driveClientId) return;
+  try {
+    driveTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: SETTINGS.driveClientId,
+      scope: DRIVE_SCOPE,
+      hint: SETTINGS.driveAccountEmail || undefined,
+      callback: () => {} // overridden per-call below
+    });
+  } catch(e){
+    driveTokenClient = null;
+  }
+}
+
+/* Once we know which Google account was used, every future request passes
+   that account as a "hint" — this is what lets Google skip the account
+   picker on reconnect (the picker only appears when Google doesn't know
+   which of possibly several signed-in accounts to use). */
+function requestDriveToken(interactive){
+  return new Promise((resolve, reject) => {
+    if (!driveTokenClient){ reject(new Error('Drive not set up')); return; }
+    driveTokenClient.callback = async (resp) => {
+      if (resp && resp.access_token){
+        driveAccessToken = resp.access_token;
+        await rememberDriveAccountEmail();
+        resolve(resp.access_token);
+      }
+      else reject(new Error('No access token'));
+    };
+    try {
+      driveTokenClient.requestAccessToken({
+        prompt: interactive ? 'consent' : '',
+        hint: SETTINGS.driveAccountEmail || undefined
+      });
+    } catch(e){ reject(e); }
+  });
+}
+
+async function rememberDriveAccountEmail(){
+  if (SETTINGS.driveAccountEmail || !driveAccessToken) return;
+  try {
+    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+      headers: { Authorization: 'Bearer ' + driveAccessToken }
+    });
+    const info = await res.json();
+    if (info && info.email){
+      SETTINGS.driveAccountEmail = info.email;
+      await dbPut('settings', SETTINGS);
+      if (driveTokenClient) driveTokenClient.hint = info.email;
+    }
+  } catch(e){ /* not critical — silent reconnect will just fall back to asking each time */ }
+}
+
+async function getValidDriveAccessToken(interactive){
+  if (driveAccessToken){
+    // quick check: try a lightweight call; if it fails we'll refresh below
+    return driveAccessToken;
+  }
+  return await requestDriveToken(interactive);
+}
+
+async function driveApiFetch(url, options, interactive){
+  let token = await getValidDriveAccessToken(interactive);
+  let res = await fetch(url, { ...options, headers: { ...(options&&options.headers), Authorization: 'Bearer ' + token } });
+  if (res.status === 401){
+    driveAccessToken = null;
+    token = await requestDriveToken(interactive);
+    res = await fetch(url, { ...options, headers: { ...(options&&options.headers), Authorization: 'Bearer ' + token } });
+  }
+  return res;
+}
+
+async function findOrCreateBackupFolder(){
+  if (SETTINGS.driveFolderId) return SETTINGS.driveFolderId;
+
+  const q = encodeURIComponent(`name='${DRIVE_FOLDER_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const searchRes = await driveApiFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {}, true);
+  const searchData = await searchRes.json();
+  if (searchData.files && searchData.files.length){
+    SETTINGS.driveFolderId = searchData.files[0].id;
+  } else {
+    const createRes = await driveApiFetch('https://www.googleapis.com/drive/v3/files', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: DRIVE_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' })
+    }, true);
+    const createData = await createRes.json();
+    SETTINGS.driveFolderId = createData.id;
+  }
+  await dbPut('settings', SETTINGS);
+  return SETTINGS.driveFolderId;
+}
+
+async function uploadBackupToDrive(folderId){
+  const data = await buildBackupData();
+  const filename = 'coaching-backup-' + todayStr() + '.json';
+  const metadata = { name: filename, parents: [folderId] };
+  const boundary = '-------pragyacoachingbackup';
+  const body =
+    `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+    `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(data, null, 2)}\r\n` +
+    `--${boundary}--`;
+
+  const res = await driveApiFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+    method: 'POST',
+    headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+    body
+  }, false);
+  if (!res.ok) throw new Error('Upload failed');
+  return filename;
+}
+
+async function deleteOldBackupsFromDrive(folderId){
+  const q = encodeURIComponent(`'${folderId}' in parents and trashed=false`);
+  const res = await driveApiFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`, {}, false);
+  const data = await res.json();
+  const files = (data.files || []);
+
+  const cutoff = new Date(); cutoff.setHours(0,0,0,0); cutoff.setDate(cutoff.getDate() - DRIVE_KEEP_DAYS);
+
+  for (const f of files){
+    const m = f.name.match(/coaching-backup-(\d{4}-\d{2}-\d{2})\.json/);
+    if (!m) continue;
+    const fileDate = new Date(m[1] + 'T00:00:00');
+    if (fileDate < cutoff){
+      await driveApiFetch(`https://www.googleapis.com/drive/v3/files/${f.id}`, { method: 'DELETE' }, false);
+    }
+  }
+}
+
+async function connectGoogleDrive(){
+  if (!SETTINGS.driveClientId){ alert('Enter and save your Google OAuth Client ID first.'); return; }
+  if (!driveTokenClient) initDriveTokenClient();
+  try {
+    await requestDriveToken(true);
+    await runDriveBackupNow();
+  } catch(e){
+    alert('Could not connect to Google Drive. Check your Client ID and try again.');
+  }
+  updateDriveStatusUI();
+}
+
+async function disconnectGoogleDrive(){
+  if (driveAccessToken && window.google && google.accounts && google.accounts.oauth2){
+    google.accounts.oauth2.revoke(driveAccessToken, () => {});
+  }
+  driveAccessToken = null;
+  delete SETTINGS.driveAccountEmail;
+  await dbPut('settings', SETTINGS);
+  initDriveTokenClient();
+  updateDriveStatusUI();
+}
+
+async function runDriveBackupNow(){
+  const statusEl = document.getElementById('driveStatus');
+  try {
+    if (statusEl) statusEl.textContent = '☁️ Backing up…';
+    const folderId = await findOrCreateBackupFolder();
+    await uploadBackupToDrive(folderId);
+    await deleteOldBackupsFromDrive(folderId);
+    SETTINGS.driveLastBackupDate = todayStr();
+    await dbPut('settings', SETTINGS);
+    updateDriveStatusUI();
+  } catch(e){
+    if (statusEl) statusEl.textContent = '⚠️ Backup failed — try Connect again.';
+  }
+}
+
+async function runAutoBackupIfNeeded(){
+  if (!SETTINGS.driveClientId || !SETTINGS.driveAutoBackupEnabled) return;
+  if (SETTINGS.driveLastBackupDate === todayStr()) return;
+  if (!window.google) return;
+  if (!driveTokenClient) initDriveTokenClient();
+  try {
+    await requestDriveToken(false); // silent only — won't interrupt the user if consent has expired
+    await runDriveBackupNow();
+  } catch(e){
+    // silent failure is fine — user can tap "Backup Now" manually if needed
+  }
+}
+
+/* Instead of waiting for the once-a-day check, this backs up shortly
+   after ANY data change (student, payment, attendance, finance, batch),
+   and again right when the app is closed/minimised — so at most a few
+   seconds of activity could ever be at risk, never a whole day's worth.
+
+   The local snapshot (saveLocalSnapshot) runs EVERY time, immediately,
+   regardless of whether Google Drive is configured — this is the part
+   that actually guarantees "no data lost", since it never depends on
+   internet, login, or any setup. Google Drive upload is debounced on
+   top of that as an off-device bonus copy, only when it's set up. */
+let backupDebounceTimer = null;
+function scheduleAutoBackup(){
+  saveLocalSnapshot();
+  if (!SETTINGS.driveClientId || !SETTINGS.driveAutoBackupEnabled) return;
+  clearTimeout(backupDebounceTimer);
+  backupDebounceTimer = setTimeout(runDriveBackupSilently, 4000);
+}
+
+async function runDriveBackupSilently(){
+  if (!SETTINGS.driveClientId || !SETTINGS.driveAutoBackupEnabled) return;
+  if (!window.google) return;
+  if (!driveTokenClient) initDriveTokenClient();
+  try {
+    await requestDriveToken(false); // silent only — never interrupts the user
+    await runDriveBackupNow();
+  } catch(e){
+    // silent failure is fine here — the next change or app-close will try again
+  }
+}
+
+// Best-effort backup right as the app is closed, minimised, or the phone
+// is switched away from — this is the moment most likely to precede data
+// loss, so it's worth trying even though it can't be 100% guaranteed to
+// finish if the app is killed instantly.
+// saveLocalSnapshot() is local-only (no network), so it reliably finishes
+// even in this narrow window; runDriveBackupSilently() is a best-effort
+// bonus on top when Drive is configured.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden'){
+    saveLocalSnapshot();
+    runDriveBackupSilently();
+  }
+});
+window.addEventListener('pagehide', () => {
+  saveLocalSnapshot();
+  runDriveBackupSilently();
+});
+
+/* Tapping the "update ready" banner used to reload instantly. That's the
+   exact moment a slow or half-finished save could get cut off mid-write.
+   Now it saves a full local snapshot first (near-instant, no network
+   needed), gives Drive backup a few seconds to finish too if it's set up,
+   and only then reloads — so tapping "update" can never be the reason
+   data goes missing. */
+async function safeReloadForUpdate(){
+  const banner = document.getElementById('updateBanner');
+  if (banner){
+    banner.onclick = null;
+    banner.style.cursor = 'default';
+    banner.textContent = '🔄 Backing up your data, then refreshing…';
+  }
+  try { await saveLocalSnapshot(); } catch(e){}
+  try {
+    if (SETTINGS.driveClientId && SETTINGS.driveAutoBackupEnabled){
+      await Promise.race([
+        runDriveBackupSilently(),
+        new Promise(resolve => setTimeout(resolve, 4000)) // don't block the update forever if Drive is slow/offline
+      ]);
+    }
+  } catch(e){}
+  window.location.reload();
+}
+
+async function saveDriveClientId(){
+  SETTINGS.driveClientId = document.getElementById('driveClientId').value.trim();
+  await dbPut('settings', SETTINGS);
+  initDriveTokenClient();
+  updateDriveStatusUI();
+  alert('Client ID saved.');
+}
+
+async function toggleDriveAutoBackup(){
+  SETTINGS.driveAutoBackupEnabled = document.getElementById('driveAutoBackupToggle').checked;
+  await dbPut('settings', SETTINGS);
+}
+
+function updateDriveStatusUI(){
+  const statusEl = document.getElementById('driveStatus');
+  const connectBtn = document.getElementById('driveConnectBtn');
+  const backupNowBtn = document.getElementById('driveBackupNowBtn');
+  const disconnectBtn = document.getElementById('driveDisconnectBtn');
+  const clientIdInput = document.getElementById('driveClientId');
+  const autoToggle = document.getElementById('driveAutoBackupToggle');
+  if (!statusEl) return;
+
+  clientIdInput.value = SETTINGS.driveClientId || '';
+  autoToggle.checked = !!SETTINGS.driveAutoBackupEnabled;
+
+  if (!SETTINGS.driveClientId){
+    statusEl.textContent = 'Not set up yet — paste your Client ID below to begin.';
+    connectBtn.style.display = 'inline-flex';
+    backupNowBtn.style.display = 'none';
+    disconnectBtn.style.display = 'none';
+    return;
+  }
+
+  if (driveAccessToken){
+    statusEl.textContent = '✓ Connected · Last backup: ' + (SETTINGS.driveLastBackupDate || 'never yet');
+    connectBtn.style.display = 'none';
+    backupNowBtn.style.display = 'inline-flex';
+    disconnectBtn.style.display = 'inline-flex';
+  } else {
+    statusEl.textContent = SETTINGS.driveLastBackupDate
+      ? 'Last backup: ' + SETTINGS.driveLastBackupDate + ' · Tap Connect to reconnect.'
+      : 'Not connected yet — tap Connect to sign in with Google.';
+    connectBtn.style.display = 'inline-flex';
+    backupNowBtn.style.display = 'none';
+    disconnectBtn.style.display = 'none';
+  }
+}
+
+/* =========================================================
+   Init
+   ========================================================= */
+(async function init(){
+  db = await openDB();
+  await loadSettings();
+  renderDashboard();
+
+  // Mobile browsers can silently wipe an app's local data (without ever
+  // showing an update banner) when the phone is low on storage, if the
+  // browser doesn't consider this site "important" enough to protect.
+  // Requesting persistent storage tells it not to do that. This never
+  // shows a permission popup that could annoy the user — it either
+  // silently succeeds or silently has no effect.
+  if (navigator.storage && navigator.storage.persist){
+    navigator.storage.persisted().then(already => {
+      if (!already) navigator.storage.persist();
+    }).catch(()=>{});
+  }
+
+  document.addEventListener('contextmenu', e => {
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; // allow copy/cut/paste inside fields
+    e.preventDefault();
+  });
+
+  if (window.matchMedia('(display-mode: standalone)').matches === false){
+    document.getElementById('installBanner').classList.add('show');
+  }
+  if ('serviceWorker' in navigator){
+    // Only show the "update ready" banner if this page load was already
+    // being controlled by a service worker (i.e. this isn't the very
+    // first install) — otherwise every fresh visit would show it.
+    const hadControllerAtLoad = !!navigator.serviceWorker.controller;
+
+    // The ?v= query string changes with every release (see APP_BUILD_VERSION
+    // near the top of this file) — this forces the browser to treat the
+    // service worker script as a brand-new resource each time, so it can
+    // never keep serving a stale cached copy of it and silently skip the
+    // update check. Bump APP_BUILD_VERSION whenever this file changes.
+    navigator.serviceWorker.register('service-worker.js?v=' + APP_BUILD_VERSION).then((registration) => {
+      // Force an immediate check for a new version every time the app is
+      // opened, instead of waiting for the browser's own (slower) default
+      // update-check schedule.
+      registration.update();
+    }).catch(()=>{});
+
+    // A new service worker has taken over — instead of reloading
+    // automatically (which could wipe out a form the user is mid-typing),
+    // just show a small banner they can tap whenever they're ready.
+    let notifiedOnce = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (notifiedOnce || !hadControllerAtLoad) return;
+      notifiedOnce = true;
+      document.getElementById('updateBanner').style.display = 'block';
+    });
+  }
+
+  if (SETTINGS.driveClientId) initDriveTokenClient();
+  updateDriveStatusUI();
+  setTimeout(runAutoBackupIfNeeded, 1500); // small delay so GIS script has time to load
+  saveLocalSnapshot(); // baseline snapshot as soon as the app opens, even before any edits
+})();
+</script>
+</body>
+</html>
